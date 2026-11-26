@@ -65,13 +65,18 @@
       scroll-behavior: smooth;
     }
 
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
       font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     a {
@@ -213,9 +218,53 @@
     .header-actions {
       display: flex;
       align-items: center;
+      gap: 10px;
       flex-shrink: 0;
-      margin-inline-end: 28px;
-      padding-left: 16px;
+      margin-inline-end: 20px;
+      padding-left: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--narvan-teal);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px 18px;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer a:hover {
+      border-color: var(--narvan-teal);
+      color: var(--narvan-teal);
     }
 
     .btn {
@@ -670,6 +719,37 @@
       color: #CBD5E1;
       line-height: 1.6;
       display: block;
+    }
+
+    .yaad-privacy-bar {
+      background: rgba(13, 74, 66, 0.45);
+      border: 1px solid rgba(81, 158, 71, 0.35);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .yaad-privacy-item {
+      border-right: 3px solid var(--narvan-green);
+      padding-right: 12px;
+    }
+
+    .yaad-privacy-item strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .yaad-privacy-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      line-height: 1.55;
     }
 
     /* YAAD Screenshot Gallery Header & Filter Controls */
@@ -1456,56 +1536,257 @@
       .yaad-spotlight-top {
         grid-template-columns: 1fr;
       }
+      .yaad-privacy-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 900px) {
+      .hero {
+        padding: 40px 0 36px;
+      }
       .hero-grid,
       .architecture-banner,
       .contact-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .hero-showcase-card {
+        padding: 24px 18px;
+      }
+      .hero-emblem-wrap {
+        width: 170px;
+        height: 185px;
+        margin-bottom: 16px;
+      }
+      .hero-emblem-wrap img {
+        max-height: 175px;
       }
       .metrics-strip {
+        margin-top: 32px;
+        padding-top: 24px;
         grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .section-header {
+        margin-bottom: 28px;
+        gap: 14px;
+      }
+      .service-card {
+        padding: 26px 20px;
       }
       .service-card.span-4,
       .portfolio-card {
         grid-column: span 12;
       }
+      .portfolio-card {
+        padding: 24px 20px;
+      }
       .yaad-screens-grid,
       .medical-screens-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
       }
       .arch-steps {
         grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .architecture-banner {
+        padding: 28px 20px;
+        gap: 24px;
       }
       .nav-links {
         display: none;
       }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
       .header-inner {
-        padding: 0 18px;
+        height: 68px;
+        padding: 0 14px;
+        gap: 10px;
       }
       .header-actions {
-        margin-inline-end: 6px;
-        padding-left: 4px;
+        margin-inline-end: 0;
+        padding-left: 0;
       }
       .yaad-spotlight-shell,
       .supervisor-spotlight-shell,
       .medical-spotlight-shell {
-        padding: 32px 22px;
+        padding: 26px 16px;
+        border-radius: 22px;
+        margin-bottom: 38px;
       }
-      .market-audience-bar {
+      .yaad-spotlight-top {
+        gap: 24px;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+      }
+      .market-audience-bar,
+      .yaad-privacy-bar {
         grid-template-columns: repeat(2, 1fr);
+        padding: 16px;
+        gap: 12px;
+      }
+      .yaad-screen-tabs,
+      .filter-tabs {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .yaad-screen-tabs::-webkit-scrollbar,
+      .filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .contact-info-card,
+      .contact-form-card {
+        padding: 26px 20px;
       }
     }
 
     @media (max-width: 560px) {
-      .metrics-strip,
+      .container {
+        padding: 0 16px;
+      }
+      .brand-link {
+        gap: 8px;
+        min-width: 0;
+      }
+      .header-tree-mark-wrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        padding: 4px;
+      }
+      .brand-logo-horizontal {
+        height: 30px;
+      }
+      .header-actions .btn-complementary {
+        padding: 7px 11px;
+        font-size: 0.78rem;
+      }
+      .hero h1 {
+        font-size: 1.72rem;
+        margin-bottom: 14px;
+      }
+      .hero-lead {
+        font-size: 0.96rem;
+        margin-bottom: 22px;
+      }
+      .hero-cta-row {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .hero-cta-row .btn {
+        flex: 1 1 calc(50% - 6px);
+        padding: 10px 12px;
+        font-size: 0.84rem;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 12px;
+      }
+      .metric-val {
+        font-size: 1.28rem;
+      }
+      .metric-label {
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
       .yaad-feature-grid,
-      .yaad-screens-grid,
-      .medical-screens-grid,
-      .hero-pillars-bar,
-      .market-audience-bar {
+      .market-audience-bar,
+      .yaad-privacy-bar {
         grid-template-columns: 1fr;
+      }
+      .hero-pillars-bar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .pillar-mini {
+        padding: 8px 4px;
+      }
+      .pillar-mini strong {
+        font-size: 0.78rem;
+      }
+      .pillar-mini span {
+        font-size: 0.68rem;
+      }
+      /* Keep 2 clean mobile columns for phone-frame screenshot galleries */
+      .yaad-screens-grid,
+      .medical-screens-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .yaad-screen-card,
+      .supervisor-screen-card,
+      .medical-screen-card {
+        padding: 9px;
+        border-radius: 14px;
+      }
+      .phone-frame {
+        border-radius: 9px;
+        margin-bottom: 8px;
+      }
+      .screen-caption-title {
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+      .screen-caption-desc {
+        font-size: 0.71rem;
+        line-height: 1.45;
+      }
+      .yaad-screen-tab,
+      .supervisor-screen-tab,
+      .medical-screen-tab,
+      .filter-tab {
+        padding: 6px 11px;
+        font-size: 0.78rem;
+      }
+      .yaad-brand-lockup {
+        gap: 12px;
+      }
+      .yaad-logo-frame,
+      .supervisor-icon-frame,
+      .medical-avatar-frame {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+      }
+      .yaad-desc-text {
+        font-size: 0.92rem;
+        line-height: 1.75;
+      }
+      .spec-row {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .form-control {
+        font-size: 16px;
+      }
+      .lightbox-backdrop {
+        padding: 12px;
+      }
+      .lightbox-dialog {
+        padding: 12px;
+        border-radius: 18px;
+      }
+      .lightbox-img-wrap,
+      .lightbox-img-wrap img {
+        max-height: 62vh;
+      }
+      .lightbox-btn {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+      .footer-nav {
+        gap: 14px 18px;
+        font-size: 0.86rem;
       }
     }
   </style>
@@ -1546,11 +1827,28 @@
         <a href="#contact">تماس با ما</a>
       </nav>
 
-      <!-- Zone 3: Inward Soft Complementary Action Button -->
+      <!-- Zone 3: Inward Soft Complementary Action Button + Mobile Menu Button -->
       <div class="header-actions">
         <a href="#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
+        <button type="button" class="mobile-menu-btn" aria-label="باز کردن منوی ناوبری" aria-expanded="false" onclick="toggleMainMobileMenu(this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav id="main-mobile-drawer" class="mobile-drawer" aria-label="منوی موبایل سایت نارون">
+      <a href="#services" onclick="closeMainMobileMenu()">حوزه‌های تخصصی</a>
+      <a href="#yaad-showcase" onclick="closeMainMobileMenu()">اپلیکیشن یاد (YAAD)</a>
+      <a href="#supervisor-showcase" onclick="closeMainMobileMenu()">سامانه نظارت کارگاهی</a>
+      <a href="#medical-crm-showcase" onclick="closeMainMobileMenu()">CRM پزشکان</a>
+      <a href="#projects" onclick="closeMainMobileMenu()">سایر پروژه‌ها</a>
+      <a href="privacy.html" onclick="closeMainMobileMenu()">سیاست حریم خصوصی</a>
+      <a href="#contact" onclick="closeMainMobileMenu()">تماس با ما</a>
+    </nav>
   </header>
 
   <main>
@@ -1568,7 +1866,7 @@
             <p class="hero-lead">
               ما در <strong>گروه فناوری نارون (Narvan Team)</strong> سامانه‌های نرم‌افزاری، اپلیکیشن‌های موبایل با معماری محلی (Local-First)، مدل‌های کاربردی هوش مصنوعی و کنترلرهای سخت‌افزاری اینترنت اشیاء (IoT) را با تمرکز بر پایداری، امنیت داده و تجربه کاربری مهندسی می‌کنیم.
             </p>
-            <div class="hero-cta-row" style="padding-right: 12px;">
+            <div class="hero-cta-row">
               <a href="#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
               <a href="#supervisor-showcase" class="btn btn-outline">سامانه نظارت کارگاهی</a>
               <a href="#medical-crm-showcase" class="btn btn-outline">CRM بیماران (ویژه پزشکان)</a>
@@ -1588,12 +1886,12 @@
             <div class="hero-emblem-wrap">
               <img
                 src="logo-full.png"
-                alt="نشان رسمی گروه فناوری نارون - پیوند طبیعت ارگانیک و فناوری دیجیتال"
+                alt="نشان رسمی گروه فناوری نارون - پیوند ریشه ها با مهندسی دیجیتال"
                 referrerpolicy="no-referrer"
               />
             </div>
             <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600;">
-              پیوند ریشه‌های ارگانیک با مهندسی دیجیتال
+              پیوند ریشه ها با مهندسی دیجیتال
             </p>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">
               تلفیق برگ‌های سبز حیات با پیکسل‌های کهربایی دنیای فناوری
@@ -1619,19 +1917,19 @@
         <div class="metrics-strip tabular">
           <div class="metric-item">
             <div class="metric-val">۱۰۰٪ محلی</div>
-            <div class="metric-label">ذخیره‌سازی داده‌ها در حافظه دستگاه کاربر (اپ یاد)</div>
+            <div class="metric-label">ذخیره‌سازی و پشتیبان‌گیری خودکار در پوشه <code>YAAD</code> دستگاه (اپ یاد)</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">۰ بایت</div>
-            <div class="metric-label">ارسال اطلاعات شخصی به سرورهای ابری یا تبلیغاتی</div>
+            <div class="metric-val">حذف فضای ابری</div>
+            <div class="metric-label">بدون ثبت‌نام، بدون ارسال داده به سرور ابری و بدون تبلیغات (اپ یاد)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val">GPS تطبیقی</div>
+            <div class="metric-label">پایش هوشمند و غیردائمی (۱۵ ثانیه تا ۵ دقیقه) بدون دریافت کلید نقشه</div>
           </div>
           <div class="metric-item">
             <div class="metric-val">۳ ستون مهندسی</div>
             <div class="metric-label">هم‌گرایی نرم‌افزار، هوش مصنوعی و سخت‌افزارهای IoT</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-val">۲۴/۷ پایدار</div>
-            <div class="metric-label">پایش بلادرنگ سنسورها و کنترلرهای صنعتی از راه دور</div>
           </div>
         </div>
       </div>
@@ -1752,7 +2050,7 @@
               </div>
 
               <p class="yaad-desc-text">
-                اپلیکیشن «یاد» با ترکیب <strong>تایم‌لاین زنده روزانه</strong>، <strong>ثبت سریع صوتی با ساعت غلتکی</strong>، <strong>رادار قطبی حصار مکانی (Geofence)</strong> و <strong>دفترچه ثبت ایده‌های چندرسانه‌ای</strong> طراحی شده است. تمامی اطلاعات بدون نیاز به حساب کاربری یا سرور ابری در حافظه داخلی دستگاه ذخیره شده و به‌صورت خودکار در پوشه <code>YAAD</code> پشتیبان‌گیری می‌شوند.
+                اپلیکیشن «یاد» با ترکیب <strong>تایم‌لاین زنده روزانه</strong>، <strong>ثبت سریع صوتی با ساعت غلتکی</strong>، <strong>رادار قطبی حصار مکانی (Geofence)</strong> و <strong>دفترچه ایده‌های چندرسانه‌ای</strong> طراحی شده است. در نسخه جدید، <strong>سرویس‌های پشتیبان ابری به‌طور کامل حذف شده‌اند</strong>؛ تمامی داده‌ها بدون نیاز به ثبت‌نام در حافظه داخلی گوشی ذخیره شده و پس از هر تغییر و هنگام خروج، به‌صورت خودکار در پوشه <code>YAAD</code> در ریشه حافظه پشتیبان‌گیری و بازیابی می‌شوند. همچنین با تفکیک هوشمند صدا، در زمان باز بودن برنامه زنگ هشدار صرفاً از طریق اعلان اندروید (تابع ولوم نوتیفیکیشن) پخش می‌شود تا هیچ‌گونه اکو یا تداخل صوتی رخ ندهد.
               </p>
 
               <div style="display: flex; flex-wrap: wrap; gap: 12px;">
@@ -1763,21 +2061,41 @@
 
             <div class="yaad-feature-grid">
               <div class="yaad-feat-box">
-                <strong>تایم‌لاین و ساعت غلتکی</strong>
-                <span>نمایش زنده زمان اکنون، شمارش معکوس یادآور بعدی، تایپ صوتی و انتخابگر ساعت غلتکی</span>
+                <strong>اعلان بدون اکو و تعویق خودکار</strong>
+                <span>پخش زنگ با ولوم نوتیفیکیشن، کلیدهای انجام شد / تعویق ۱۵ دقیقه / ویرایش و توقف خودکار پس از ۱ دقیقه بی‌پاسخ</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>رادار قطبی حصار مکانی</strong>
-                <span>هشدار ورود و خروج مکانی (۱۰۰ متر تا ۲۵ کیلومتر) با الگوریتم پایش تطبیقی کم‌مصرف GPS</span>
+                <strong>رادار قطبی و GPS تطبیقی</strong>
+                <span>پایش غیردائمی (۱۵ ثانیه تا ۵ دقیقه) صرفاً هنگام وجود حصار فعال + نقشه OpenStreetMap بدون نیاز به کلید نقشه</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>ثبت ایده‌های چندرسانه‌ای</strong>
-                <span>متن، تایپ صوتی، ضبط صدا، عکس، ویدیو، دست‌خط و تنظیم مستقیم یادآور برای هر ایده</span>
+                <strong>ایده‌ها با منوی یادآور و ساعت غلتکی</strong>
+                <span>ثبت متن، صدا، عکس، ویدیو و دست‌خط + تنظیم مستقیم یادآور از منوی بازشو پایین ایده و آمار عملکرد محلی</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>مناسبت‌ها و پشتیبان خودکار</strong>
-                <span>شمارش معکوس تولد و سالگرد ازدواج + پشتیبان‌گیری خودکار محلی در پوشه YAAD</span>
+                <strong>پشتیبان خودکار در پوشه YAAD</strong>
+                <span>حذف کامل فضای ابری، بازیابی بی‌وقفه از ریشه حافظه، سطل بازیافت امن و همگام‌سازی اختیاری تقویم گوگل</span>
               </div>
+            </div>
+          </div>
+
+          <!-- YAAD Privacy Alignment Strip -->
+          <div class="yaad-privacy-bar">
+            <div class="yaad-privacy-item">
+              <strong>حذف کامل پشتیبان ابری</strong>
+              <span>ذخیره و بازیابی خودکار پشتیبان صرفاً در ریشه حافظه دستگاه (پوشه <code>YAAD</code>)</span>
+            </div>
+            <div class="yaad-privacy-item">
+              <strong>کنترل کامل موقعیت مکانی</strong>
+              <span>GPS همیشه روشن نیست؛ صرفاً با روشن بودن رادار و وجود حصار فعال کار می‌کند</span>
+            </div>
+            <div class="yaad-privacy-item">
+              <strong>ساختار شفاف نوتیفیکیشن</strong>
+              <span>کلیک روی بدنه اعلان مستقیماً تایم‌لاین را باز کرده و با ولوم نوتیفیکیشن هماهنگ است</span>
+            </div>
+            <div class="yaad-privacy-item">
+              <strong>آمار محلی و سطل بازیافت</strong>
+              <span>محاسبه آمار روی دستگاه، بدون تبلیغات، بدون کلید Google Maps و همگام‌سازی اختیاری گوگل</span>
             </div>
           </div>
 
@@ -2522,21 +2840,21 @@
             </h2>
             <div class="arch-steps">
               <div class="arch-step">
-                <h4>۰۱. مالکیت مطلق داده</h4>
+                <h4>۰۱. مالکیت داده متناسب با محصول</h4>
                 <p>
-                  در محصولات کاربری ما مانند اپ «یاد»، اطلاعات شخصی، یادآورها و ایده‌های شما هرگز از دستگاهتان خارج نمی‌شود و هیچ وابستگی به سرورهای ابری وجود ندارد.
+                  در اپ‌های شخصی مانند «یاد» و «برگ»، سرویس ابری به‌طور کامل حذف شده و پشتیبان‌گیری خودکار فقط در ریشه حافظه دستگاه (پوشه <code>YAAD</code>) انجام می‌شود؛ در سامانه‌های سازمانی و پزشکی نیز داده‌ها رمزنگاری و منحصراً در مالکیت کارفرما یا پزشک هستند.
                 </p>
               </div>
               <div class="arch-step">
                 <h4>۰۲. بهینه‌سازی مصرف منابع</h4>
                 <p>
-                  از الگوریتم پایش تطبیقی GPS در موبایل تا کدنویسی سطح پایین میکروکنترلرها، کمترین میزان مصرف باتری و انرژی را هدف قرار می‌دهیم.
+                  از پایش تطبیقی و غیردائمی GPS در موبایل (۱۵ ثانیه تا ۵ دقیقه فقط هنگام وجود حصار فعال) تا کدنویسی سطح پایین میکروکنترلرها، کمترین میزان مصرف باتری و انرژی را هدف قرار می‌دهیم.
                 </p>
               </div>
               <div class="arch-step">
-                <h4>۰۳. طراحی شفاف و پایدار</h4>
+                <h4>۰۳. طراحی شفاف و بدون اکو</h4>
                 <p>
-                  فاقد هرگونه تبلیغات مزاحم، اسکریپت‌های ردیابی پنهان یا پیچیدگی‌های غیرضروری؛ هر قابلیت دقیقاً برای حل یک مسأله واقعی مهندسی شده است.
+                  فاقد هرگونه تبلیغات، دریافت کلید اختصاصی نقشه یا تداخل صوتی؛ اعلان‌های هوشمند با تفکیک صدای بدون اکو، ولوم استاندارد نوتیفیکیشن و سطل بازیافت امن برای حل مسأله واقعی مهندسی شده‌اند.
                 </p>
               </div>
             </div>
@@ -3021,6 +3339,20 @@
       statusEl.innerHTML = 'پیام شما آماده شد. در صورت عدم باز شدن خودکار نرم‌افزار ایمیل، از طریق <a href="mailto:narvanapplications@gmail.com?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;">این لینک مستقیم</a> ارسال نمایید.';
 
       window.location.href = 'mailto:narvanapplications@gmail.com?subject=' + subject + '&body=' + body;
+    }
+
+    function toggleMainMobileMenu(btnEl) {
+      var drawer = document.getElementById('main-mobile-drawer');
+      if (!drawer) return;
+      var isOpen = drawer.classList.toggle('open');
+      if (btnEl) btnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMainMobileMenu() {
+      var drawer = document.getElementById('main-mobile-drawer');
+      if (drawer) drawer.classList.remove('open');
+      var btn = document.querySelector('.mobile-menu-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
   </script>
 </body>

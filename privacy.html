@@ -91,6 +91,12 @@
       font-size: 0.9em;
     }
 
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     .container {
       max-width: 1080px;
       margin: 0 auto;
@@ -98,7 +104,7 @@
     }
 
     /* ==========================================================================
-       TOP NAVIGATION BAR (Strict 3-Zone Contract)
+       TOP NAVIGATION BAR (Strict 3-Zone Contract + Mobile Drawer)
        ========================================================================== */
     header {
       position: sticky;
@@ -113,22 +119,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
       height: 82px;
-      padding: 0 44px;
+      padding: 0 32px;
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
       white-space: nowrap;
+      min-width: 0;
     }
 
     .header-tree-mark-wrap {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 13px;
       background: linear-gradient(145deg, var(--narvan-green-soft) 0%, var(--narvan-amber-soft) 100%);
       border: 1px solid rgba(81, 158, 71, 0.28);
@@ -147,7 +154,7 @@
     }
 
     .brand-logo-horizontal {
-      height: 40px;
+      height: 38px;
       width: auto;
       object-fit: contain;
     }
@@ -155,7 +162,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-links a {
@@ -168,6 +175,56 @@
     }
 
     .nav-links a:hover {
+      color: var(--narvan-teal);
+    }
+
+    .header-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--narvan-teal);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px 18px;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer a:hover {
+      border-color: var(--narvan-teal);
       color: var(--narvan-teal);
     }
 
@@ -194,7 +251,7 @@
       border: 1px solid #F0B44C;
       box-shadow: 0 3px 12px rgba(238, 161, 37, 0.16);
       font-weight: 800;
-      margin-inline-end: 28px;
+      margin-inline-end: 20px;
     }
 
     .btn-complementary:hover {
@@ -485,20 +542,75 @@
     @media (max-width: 900px) {
       .policy-grid-highlights {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
       .policy-card,
       .english-section {
-        padding: 26px 22px;
+        padding: 24px 18px;
+        border-radius: 18px;
       }
       .nav-links {
         display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .header-inner {
+        height: 68px;
+        padding: 0 14px;
+        gap: 10px;
+      }
+      .btn-complementary {
+        margin-inline-end: 0;
+        padding: 8px 13px;
+        font-size: 0.82rem;
+      }
+      .privacy-hero {
+        padding: 36px 0 32px;
+      }
+      .summary-callout {
+        padding: 18px 16px;
+      }
+      .policy-main {
+        padding: 32px 0 48px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-tree-mark-wrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .brand-logo-horizontal {
+        height: 30px;
+      }
+      .btn-complementary {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+      .jump-bar .btn {
+        width: 100%;
+      }
+      .policy-card h2 {
+        font-size: 1.12rem;
+      }
+      .policy-card p,
+      .policy-card li,
+      .english-block p,
+      .english-block li {
+        font-size: 0.92rem;
+        word-break: break-word;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP NAVIGATION BAR (3-Zone Contract) -->
+  <!-- TOP NAVIGATION BAR (3-Zone Contract + Mobile Drawer) -->
   <header>
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="گروه فناوری نارون - بازگشت به صفحه اصلی">
@@ -521,12 +633,29 @@
       <nav class="nav-links" aria-label="دسترسی سریع در صفحه حریم خصوصی">
         <a href="#yaad-policy">حریم خصوصی اپ یاد</a>
         <a href="#permissions">مجوزها و GPS</a>
-        <a href="#narvan-iot-ai">پروژه‌های هوش مصنوعی و IoT</a>
+        <a href="#narvan-iot-ai">سایر محصولات نارون</a>
         <a href="#english-policy" dir="ltr">English Policy</a>
       </nav>
 
-      <a href="index.html#yaad-showcase" class="btn btn-complementary">مشاهده محصولات ←</a>
+      <div class="header-right-controls">
+        <a href="index.html#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
+        <button type="button" class="mobile-menu-btn" aria-label="باز کردن منوی دسترسی سریع" aria-expanded="false" onclick="togglePrivacyMobileMenu(this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <nav id="privacy-mobile-drawer" class="mobile-drawer" aria-label="منوی موبایل صفحه حریم خصوصی">
+      <a href="#yaad-policy" onclick="closePrivacyMobileMenu()">حریم خصوصی اپ یاد (YAAD)</a>
+      <a href="#permissions" onclick="closePrivacyMobileMenu()">مجوزها و GPS تطبیقی</a>
+      <a href="#narvan-iot-ai" onclick="closePrivacyMobileMenu()">سایر محصولات (نظارت کارگاهی، CRM پزشکان، IoT)</a>
+      <a href="#english-policy" dir="ltr" onclick="closePrivacyMobileMenu()">English Privacy Policy</a>
+      <a href="index.html" onclick="closePrivacyMobileMenu()">بازگشت به صفحه اصلی نارون</a>
+    </nav>
   </header>
 
   <!-- HERO BANNER -->
@@ -709,21 +838,24 @@
       </p>
     </article>
 
-    <!-- Section 8: Narvan Team Broader Engineering Scope (Software, AI & IoT) -->
+    <!-- Section 8: Narvan Team Broader Engineering Scope (Software, Industrial Supervision, Medical CRM, AI & IoT) -->
     <article class="policy-card narvan-scope-card" id="narvan-iot-ai">
-      <h2>۸. حریم خصوصی در پروژه‌های هوش مصنوعی، نرم‌افزار و اینترنت اشیاء (IoT) گروه فناوری نارون</h2>
+      <h2>۸. حریم خصوصی در سایر محصولات و پروژه‌های مهندسی گروه فناوری نارون</h2>
       <p>
-        علاوه بر اپلیکیشن «یاد»، <strong>گروه فناوری نارون (Narvan Team)</strong> در سه حوزه مهندسی نرم‌افزار، هوش مصنوعی و سخت‌افزارهای اینترنت اشیاء فعالیت می‌کند و در تمامی این حوزه‌ها اصول امنیتی زیر را تضمین می‌نماید:
+        علاوه بر اپلیکیشن «یاد»، <strong>گروه فناوری نارون (Narvan Team)</strong> سامانه‌های تخصصی نرم‌افزاری، هوش مصنوعی و اینترنت اشیاء را متناسب با سطح حساسیت داده هر حوزه مهندسی می‌کند:
       </p>
       <ul>
         <li>
-          <strong>نرم‌افزارها و اپلیکیشن‌های کاربردی (نظیر اپ «یاد» و اپ مالی «برگ»):</strong> مبتنی بر معماری Local-First طراحی می‌شوند تا اطلاعات حساس و روزمره کاربران بدون نیاز به سرور واسط در دستگاه خود کاربر باقی بماند.
+          <strong>اپلیکیشن‌های شخصی آفلاین (نظیر اپ «یاد» و اپ مالی «برگ»):</strong> مبتنی بر معماری ۱۰۰٪ محلی (Local-First) بدون سرور ابری یا حساب کاربری طراحی می‌شوند تا اطلاعات شخصی کاربران هرگز از دستگاه خارج نشوند.
         </li>
         <li>
-          <strong>سامانه‌های هوش مصنوعی و پردازش لبه (Edge &amp; On-Device AI):</strong> در پیاده‌سازی مدل‌های پردازش زبان طبیعی، دسته‌بندی داده‌ها و اتوماسیون هوشمند کسب‌وکارها، پردازش‌ها به شکل محلی یا در زیرساخت اختصاصی کارفرما انجام شده و داده‌های سازمانی هرگز برای آموزش مدل‌های عمومی ثالث ارسال نمی‌گردند.
+          <strong>سامانه و اپلیکیشن نظارت کارگاهی (بازساز):</strong> تمامی گزارشات روزانه ۵ دیسیپلین، مستندات پیمان، تصاویر بازرسی، موارد عدم انطباق (NCR) و موقعیت‌های GPS کارگاه منحصراً در زیرساخت اختصاصی کارفرما و مهندسین مشاور نگهداری شده و دسترسی به آن‌ها بر اساس نقش کاربری محدود می‌شود.
         </li>
         <li>
-          <strong>سخت‌افزارهای تعبیه‌شده و اینترنت اشیاء (IoT &amp; GSM Controllers):</strong> در کنترلرهای هوشمند پیامکی/اینترنتی و پایشگرهای سنسورهای صنعتی، تمامی فرامین کنترلی و داده‌های تله‌متری مستقیماً میان سخت‌افزار مستقر و داشبورد یا شماره مجاز مالک سامانه مبادله می‌شود و تیم نارون هیچ‌گونه دسترسی یا بهره‌برداری ثالثی از داده‌های عملیاتی تجهیزات ندارد.
+          <strong>اپلیکیشن CRM و پرونده بیماران (نظیر Dr Izady CRM):</strong> داده‌های پزشکی، پرونده و سوابق بیماری مراجعین با الگوریتم‌های رمزنگاری هوشمند محافظت می‌شوند. قابلیت پشتیبان‌گیری دوگانه (محلی روی دستگاه و فضای ابری رمزنگاری‌شده) در این سامانه منحصراً در اختیار و مالکیت پزشک یا کلینیک معالج است و تیم نارون هیچ‌گونه دسترسی به پرونده بیماران ندارد.
+        </li>
+        <li>
+          <strong>سامانه‌های هوش مصنوعی، پردازش لبه و اینترنت اشیاء (Edge AI &amp; IoT):</strong> پردازش داده‌های سنسورهای صنعتی و کنترلرهای هوشمند پیامکی/اینترنتی در بستر اختصاصی و رمزنگاری‌شده مالک سامانه انجام شده و هرگز برای آموزش مدل‌های عمومی ثالث یا تبلیغات استفاده نمی‌گردند.
         </li>
       </ul>
     </article>
@@ -805,11 +937,13 @@
       </div>
 
       <div class="english-block">
-        <h3>5. External Services &amp; Narvan Engineering Solutions (AI &amp; IoT)</h3>
+        <h3>5. External Services &amp; Narvan Engineering Solutions (Enterprise, Healthcare, AI &amp; IoT)</h3>
         <ul>
-          <li><strong>Map Display &amp; Reverse Geocoding:</strong> Uses OpenStreetMap / Nominatim strictly when viewing maps or converting coordinates to readable addresses. No personal Google Maps API key is requested or stored.</li>
-          <li><strong>Optional Google Calendar Sync:</strong> Reminders are synced with your personal Google Calendar strictly if you explicitly opt in via the "Sync &amp; Services" settings.</li>
-          <li><strong>Narvan Team Edge AI &amp; IoT Systems:</strong> Across Narvan Team's broader software, Edge AI, and industrial IoT hardware controllers (GSM/SMS and sensor telemetry), all operational and telemetry data remains strictly under the ownership and local/private infrastructure of the user or enterprise client. We never sell, rent, or monetize user data.</li>
+          <li><strong>Map Display &amp; Reverse Geocoding (YAAD):</strong> Uses OpenStreetMap / Nominatim strictly when viewing maps or converting coordinates to readable addresses. No personal Google Maps API key is requested or stored.</li>
+          <li><strong>Optional Google Calendar Sync (YAAD):</strong> Reminders are synced with your personal Google Calendar strictly if you explicitly opt in via the "Sync &amp; Services" settings.</li>
+          <li><strong>Enterprise Site Supervision Suite (Bazsaz):</strong> Daily engineering reports, contract schedules, NCR logs, and site photos remain strictly within the client organization's private infrastructure with role-based access control.</li>
+          <li><strong>Medical &amp; Patient CRM Solutions (e.g., Dr Izady CRM):</strong> Unlike consumer local-only apps like YAAD, clinical/patient CRM deployments support encrypted local and private cloud backup strictly under the physician's sole ownership and cryptographic protection; Narvan Team has zero access to patient records.</li>
+          <li><strong>Narvan Team Edge AI &amp; IoT Systems:</strong> Across industrial IoT controllers (GSM/SMS &amp; telemetry) and Edge AI systems, operational data remains under the client's exclusive ownership. We never sell, rent, or monetize user data.</li>
         </ul>
       </div>
 
@@ -839,6 +973,20 @@
   </footer>
 
   <script>
+    function togglePrivacyMobileMenu(btn) {
+      var drawer = document.getElementById('privacy-mobile-drawer');
+      if (!drawer) return;
+      var isOpen = drawer.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closePrivacyMobileMenu() {
+      var drawer = document.getElementById('privacy-mobile-drawer');
+      var btn = document.querySelector('.mobile-menu-btn');
+      if (drawer) drawer.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
     (function() {
       try {
         var now = new Date();
