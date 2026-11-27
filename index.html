@@ -1374,6 +1374,7 @@
       font-size: 0.88rem;
       font-weight: 700;
       display: none;
+      line-height: 1.7;
     }
 
     .form-status.success {
@@ -1381,6 +1382,27 @@
       background: var(--narvan-green-soft);
       color: var(--narvan-green-dark);
       border: 1px solid #BBF7D0;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .form-status.sending {
+      display: block;
+      background: var(--narvan-amber-soft);
+      color: var(--narvan-amber-dark);
+      border: 1px solid #FDE68A;
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+      box-shadow: none;
     }
 
     /* ==========================================================================
@@ -2901,23 +2923,25 @@
               ارسال پیام یا درخواست مشاوره
             </h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
-              فرم زیر را تکمیل کنید تا پیام شما مستقیماً برای واحد فنی گروه فناوری نارون آماده و ارسال شود:
+              فرم زیر را تکمیل کنید تا پیام شما مستقیماً و بدون نیاز به باز کردن برنامه ایمیل، برای واحد فنی گروه فناوری نارون ارسال شود:
             </p>
 
             <form id="narvan-contact-form" onsubmit="handleContactSubmit(event)">
+              <input type="text" id="contact-honeypot" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true" />
+
               <div class="form-group">
                 <label for="sender-name">نام و نام خانوادگی یا نام مجموعه</label>
-                <input type="text" id="sender-name" class="form-control" placeholder="مثلاً: علی محمدی" required />
+                <input type="text" id="sender-name" name="name" class="form-control" placeholder="مثلاً: علی محمدی" required />
               </div>
 
               <div class="form-group">
                 <label for="sender-email">ایمیل یا شماره تماس جهت پاسخگویی</label>
-                <input type="text" id="sender-email" class="form-control" placeholder="example@gmail.com" required />
+                <input type="text" id="sender-email" name="contact" class="form-control" placeholder="example@gmail.com یا ۰۹۱۲..." required />
               </div>
 
               <div class="form-group">
                 <label for="sender-topic">موضوع پیام</label>
-                <select id="sender-topic" class="form-control">
+                <select id="sender-topic" name="topic" class="form-control">
                   <option value="سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)">سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)</option>
                   <option value="دمو و سفارش سامانه نظارت کارگاهی (بازساز)">دمو و سفارش سامانه نظارت کارگاهی (بازساز)</option>
                   <option value="پشتیبانی اپلیکیشن یاد (YAAD)">پشتیبانی اپلیکیشن یاد (YAAD)</option>
@@ -2930,11 +2954,11 @@
 
               <div class="form-group">
                 <label for="sender-message">شرح پیام یا نیازمندی فنی</label>
-                <textarea id="sender-message" rows="4" class="form-control" placeholder="توضیحات خود را بنویسید..." required></textarea>
+                <textarea id="sender-message" name="message" rows="4" class="form-control" placeholder="توضیحات خود را بنویسید..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                ثبت و ارسال پیام به تیم نارون
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%;">
+                ارسال مستقیم پیام به تیم نارون
               </button>
 
               <div id="contact-status" class="form-status" role="status"></div>
@@ -3317,28 +3341,75 @@
       }
     }
 
-    function handleContactSubmit(e) {
+    async function handleContactSubmit(e) {
       e.preventDefault();
+      var honeypotEl = document.getElementById('contact-honeypot');
+      if (honeypotEl && honeypotEl.value) return;
+
+      var formEl = document.getElementById('narvan-contact-form');
       var name = document.getElementById('sender-name').value.trim();
       var contact = document.getElementById('sender-email').value.trim();
       var topic = document.getElementById('sender-topic').value;
       var msg = document.getElementById('sender-message').value.trim();
       var statusEl = document.getElementById('contact-status');
+      var submitBtn = document.getElementById('contact-submit-btn');
 
       if (!name || !contact || !msg) return;
 
-      var subject = encodeURIComponent(topic + ' - ' + name);
-      var body = encodeURIComponent(
-        'نام: ' + name + '\n' +
-        'راه ارتباطی: ' + contact + '\n' +
-        'موضوع: ' + topic + '\n\n' +
-        'پیام:\n' + msg
-      );
+      var originalBtnText = submitBtn ? submitBtn.textContent : 'ارسال مستقیم پیام به تیم نارون';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'در حال ارسال پیام...';
+      }
+      statusEl.className = 'form-status sending';
+      statusEl.textContent = 'در حال ارسال مستقیم پیام به واحد فنی گروه فناوری نارون...';
 
-      statusEl.className = 'form-status success';
-      statusEl.innerHTML = 'پیام شما آماده شد. در صورت عدم باز شدن خودکار نرم‌افزار ایمیل، از طریق <a href="mailto:narvanapplications@gmail.com?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;">این لینک مستقیم</a> ارسال نمایید.';
+      var payload = {
+        name: name,
+        contact: contact,
+        topic: topic,
+        message: msg,
+        source: 'وب‌سایت رسمی گروه فناوری نارون (narvanteam.ir)',
+        _subject: '[وب‌سایت نارون] ' + topic + ' - ' + name
+      };
 
-      window.location.href = 'mailto:narvanapplications@gmail.com?subject=' + subject + '&body=' + body;
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+        payload._replyto = contact;
+      }
+
+      try {
+        var response = await fetch('https://formspree.io/f/mwloaglk', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          statusEl.className = 'form-status success';
+          statusEl.textContent = 'پیام شما با موفقیت ارسال شد. کارشناسان گروه فناوری نارون در کوتاه‌ترین زمان با شما ارتباط خواهند گرفت.';
+          if (formEl) formEl.reset();
+        } else {
+          throw new Error('Formspree HTTP ' + response.status);
+        }
+      } catch (err) {
+        var fallbackSubject = encodeURIComponent(topic + ' - ' + name);
+        var fallbackBody = encodeURIComponent(
+          'نام: ' + name + '\n' +
+          'راه ارتباطی: ' + contact + '\n' +
+          'موضوع: ' + topic + '\n\n' +
+          'پیام:\n' + msg
+        );
+        statusEl.className = 'form-status error';
+        statusEl.innerHTML = 'در ارسال آنلاین خطایی رخ داد. لطفاً اتصال اینترنت خود را بررسی کنید یا از طریق ایمیل <a href="mailto:info@narvanteam.ir?subject=' + fallbackSubject + '&body=' + fallbackBody + '" dir="ltr" style="text-decoration:underline;">info@narvanteam.ir</a> پیام خود را ارسال نمایید.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     }
 
     function toggleMainMobileMenu(btnEl) {
