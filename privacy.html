@@ -3,6 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        var saved = localStorage.getItem('narvan_lang');
+        var lang = (q === 'en' || q === 'fa') ? q : ((saved === 'en' || saved === 'fa') ? saved : 'fa');
+        if (q === 'en' || q === 'fa') localStorage.setItem('narvan_lang', lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
   <title>سیاست حریم خصوصی اپ یاد (YAAD) و گروه فناوری نارون | Narvan Team Privacy Policy</title>
   <meta name="description" content="سند رسمی حریم خصوصی اپلیکیشن یاد (YAAD) و راهکارهای نرم‌افزاری، هوش مصنوعی و اینترنت اشیاء (IoT) گروه فناوری نارون (Narvan Team) به دو زبان فارسی و انگلیسی." />
   <meta property="og:title" content="سیاست حریم خصوصی اپ یاد و گروه فناوری نارون | Privacy Policy" />
@@ -68,6 +81,23 @@
       color: var(--text-primary);
       line-height: 1.85;
       -webkit-font-smoothing: antialiased;
+    }
+
+    [dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+
+    html[lang="en"] .fa-only-policy {
+      display: none !important;
+    }
+
+    html[lang="fa"] .en-only-policy {
+      display: none !important;
+    }
+
+    html[lang="en"] .english-section {
+      margin-top: 0;
     }
 
     a {
@@ -183,6 +213,32 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+    }
+
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      min-width: 58px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--narvan-teal);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      border-color: var(--narvan-teal);
+      background: var(--narvan-teal-soft);
     }
 
     .mobile-menu-btn {
@@ -430,7 +486,7 @@
     }
 
     .policy-card ul {
-      padding-right: 22px;
+      padding-inline-start: 22px;
       color: var(--text-secondary);
       font-size: 0.96rem;
     }
@@ -592,6 +648,12 @@
         padding: 7px 10px;
         font-size: 0.78rem;
       }
+      .lang-toggle-btn {
+        height: 36px;
+        min-width: 48px;
+        padding: 0 9px;
+        font-size: 0.78rem;
+      }
       .jump-bar .btn {
         width: 100%;
       }
@@ -631,14 +693,18 @@
       </a>
 
       <nav class="nav-links" aria-label="دسترسی سریع در صفحه حریم خصوصی">
-        <a href="#yaad-policy">حریم خصوصی اپ یاد</a>
-        <a href="#permissions">مجوزها و GPS</a>
-        <a href="#narvan-iot-ai">سایر محصولات نارون</a>
-        <a href="#english-policy" dir="ltr">English Policy</a>
+        <a href="#yaad-policy" data-i18n="p_nav_yaad">حریم خصوصی اپ یاد</a>
+        <a href="#permissions" class="fa-only-policy">مجوزها و GPS</a>
+        <a href="#narvan-iot-ai" class="fa-only-policy">سایر محصولات نارون</a>
+        <a href="#english-permissions" class="en-only-policy">Permissions &amp; GPS</a>
+        <a href="#english-other" class="en-only-policy">Other Narvan Products</a>
+        <a href="#english-policy" class="fa-only-policy" dir="ltr">English Policy</a>
+        <a href="index.html" class="en-only-policy">Narvan Home</a>
       </nav>
 
       <div class="header-right-controls">
-        <a href="index.html#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
+        <a href="index.html#yaad-showcase" class="btn btn-complementary" data-i18n="p_cta_products">مشاهده محصولات</a>
+        <button type="button" id="lang-toggle-btn" class="lang-toggle-btn" onclick="togglePrivacyLanguage()" aria-label="Switch language to English">EN</button>
         <button type="button" class="mobile-menu-btn" aria-label="باز کردن منوی دسترسی سریع" aria-expanded="false" onclick="togglePrivacyMobileMenu(this)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -650,11 +716,14 @@
     </div>
 
     <nav id="privacy-mobile-drawer" class="mobile-drawer" aria-label="منوی موبایل صفحه حریم خصوصی">
-      <a href="#yaad-policy" onclick="closePrivacyMobileMenu()">حریم خصوصی اپ یاد (YAAD)</a>
-      <a href="#permissions" onclick="closePrivacyMobileMenu()">مجوزها و GPS تطبیقی</a>
-      <a href="#narvan-iot-ai" onclick="closePrivacyMobileMenu()">سایر محصولات (نظارت کارگاهی، CRM پزشکان، IoT)</a>
-      <a href="#english-policy" dir="ltr" onclick="closePrivacyMobileMenu()">English Privacy Policy</a>
-      <a href="index.html" onclick="closePrivacyMobileMenu()">بازگشت به صفحه اصلی نارون</a>
+      <a href="#yaad-policy" data-i18n="pm_yaad" onclick="closePrivacyMobileMenu()">حریم خصوصی اپ یاد (YAAD)</a>
+      <a href="#permissions" class="fa-only-policy" onclick="closePrivacyMobileMenu()">مجوزها و GPS تطبیقی</a>
+      <a href="#narvan-iot-ai" class="fa-only-policy" onclick="closePrivacyMobileMenu()">سایر محصولات (نظارت کارگاهی، CRM پزشکان، IoT)</a>
+      <a href="#english-permissions" class="en-only-policy" onclick="closePrivacyMobileMenu()">Permissions &amp; Adaptive GPS</a>
+      <a href="#english-other" class="en-only-policy" onclick="closePrivacyMobileMenu()">Enterprise, Medical CRM &amp; IoT</a>
+      <a href="#english-policy" class="fa-only-policy" dir="ltr" onclick="closePrivacyMobileMenu()">English Privacy Policy</a>
+      <a href="index.html" data-i18n="pm_home" onclick="closePrivacyMobileMenu()">بازگشت به صفحه اصلی نارون</a>
+      <a href="javascript:void(0)" id="mobile-lang-switch" onclick="togglePrivacyLanguage(); closePrivacyMobileMenu();" style="color: var(--narvan-teal); background: var(--narvan-teal-soft);">Switch to English (EN)</a>
     </nav>
   </header>
 
@@ -670,23 +739,26 @@
         </div>
       </div>
 
-      <h1>
+      <h1 data-i18n-html="p_hero_h1">
         سیاست حریم خصوصی اپ «<span class="yaad-highlight">یاد</span>» (YAAD) و <span class="narvan-highlight">گروه فناوری نارون</span>
       </h1>
       <p class="meta-line">
-        توسعه‌دهنده: گروه فناوری نارون (Narvan Team) · آخرین به‌روزرسانی: <span id="last-updated-date">آبان ۱۴۰۵ (November 2026)</span>
+        <span data-i18n="p_meta_prefix">توسعه‌دهنده: گروه فناوری نارون (Narvan Team) · آخرین به‌روزرسانی:</span> <span id="last-updated-date">آبان ۱۴۰۵ (November 2026)</span>
       </p>
 
       <div class="summary-callout">
-        <p>
+        <p data-i18n-html="p_summary">
           اپلیکیشن «<strong style="color: var(--yaad-orange);">یاد</strong>» (YAAD) محصول <strong>گروه فناوری نارون (Narvan Team)</strong>، یک دستیار هوشمند مدیریت زمان، یادآورهای گفتاری، ثبت ایده با قابلیت زمان‌بندی یادآور، مناسبت‌ها و یادآور مکان‌محور (Geofence) است. اصل بنیادین ما در تمامی محصولات نرم‌افزاری، هوش مصنوعی و اینترنت اشیاء (IoT)، حفظ کامل محرمانگی و مالکیت اطلاعات شماست: <strong>در اپلیکیشن یاد تمامی اطلاعات شما ۱۰۰٪ در حافظه داخلی گوشی خودتان ذخیره می‌شود، قابلیت پشتیبان‌گیری ابری به‌طور کامل از برنامه حذف شده است و هیچ داده‌ای به سرورهای خارجی ارسال یا فروخته نمی‌شود.</strong> استفاده از برنامه نیازی به ثبت‌نام یا ایجاد حساب کاربری ندارد.
         </p>
       </div>
 
       <div class="jump-bar">
-        <a href="#yaad-policy" class="btn btn-primary">مطالعه متن کامل فارسی</a>
-        <a href="#narvan-iot-ai" class="btn btn-outline">بخش هوش مصنوعی و IoT نارون</a>
-        <a href="#english-policy" class="btn btn-outline" dir="ltr">Read English Privacy Policy</a>
+        <a href="#yaad-policy" class="btn btn-primary fa-only-policy">مطالعه متن کامل فارسی</a>
+        <a href="#narvan-iot-ai" class="btn btn-outline fa-only-policy">بخش هوش مصنوعی و IoT نارون</a>
+        <a href="#english-policy" class="btn btn-outline fa-only-policy" dir="ltr">Read English Privacy Policy</a>
+        <a href="#english-policy" class="btn btn-primary en-only-policy">Read Full English Policy</a>
+        <a href="#english-other" class="btn btn-outline en-only-policy">Enterprise, Medical CRM &amp; IoT</a>
+        <a href="index.html" class="btn btn-outline en-only-policy">← Back to Narvan Home</a>
       </div>
     </div>
   </section>
@@ -695,7 +767,7 @@
   <main class="container policy-main" id="yaad-policy">
 
     <!-- 3 Key Pillars -->
-    <div class="policy-grid-highlights">
+    <div class="policy-grid-highlights fa-only-policy">
       <div class="highlight-card">
         <strong>۱. ذخیره‌سازی ۱۰۰٪ محلی روی دستگاه</strong>
         <p>
@@ -717,7 +789,7 @@
     </div>
 
     <!-- Section 1 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۱. چه اطلاعاتی در اپ «یاد» ثبت و در حافظه دستگاه ذخیره می‌شود؟</h2>
       <p>
         تمامی اطلاعاتی که در برنامه وارد می‌کنید، صرفاً در حافظه داخلی دستگاه شما (<code>LocalStorage</code> و <code>IndexedDB</code>) نگهداری می‌شود:
@@ -739,7 +811,7 @@
     </article>
 
     <!-- Section 2 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۲. پشتیبان‌گیری کاملاً خودکار محلی در پوشه <code>YAAD</code> و حذف فضای ابری</h2>
       <ul>
         <li>
@@ -752,7 +824,7 @@
     </article>
 
     <!-- Section 3 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۳. سازوکار اعلان‌ها، تفکیک هوشمند صدا و تعویق خودکار</h2>
       <ul>
         <li>
@@ -771,7 +843,7 @@
     </article>
 
     <!-- Section 4 -->
-    <article class="policy-card" id="permissions">
+    <article class="policy-card fa-only-policy" id="permissions">
       <h2>۴. مجوزهای دستگاه (Permissions) و مدیریت هوشمند و کم‌مصرف GPS</h2>
       <p>
         برنامه تنها در زمان استفاده شما از قابلیت‌های مرتبط، مجوزهای زیر را در سیستم‌عامل اندروید یا مرورگر درخواست می‌کند:
@@ -799,7 +871,7 @@
     </article>
 
     <!-- Section 5 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۵. اطلاعاتی که هرگز جمع‌آوری نمی‌کنیم</h2>
       <ul>
         <li>
@@ -815,7 +887,7 @@
     </article>
 
     <!-- Section 6 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۶. سرویس‌های بیرونی و همگام‌سازی اختیاری</h2>
       <ul>
         <li>
@@ -831,7 +903,7 @@
     </article>
 
     <!-- Section 7 -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۷. کنترل، آمار عملکرد، سطل بازیافت و حذف کامل اطلاعات</h2>
       <p style="margin-bottom: 0;">
         شما مالک کامل داده‌های خود هستید. آمار عملکرد یادآورها کاملاً به‌صورت محلی روی دستگاه محاسبه می‌شود. هر یادآور، مناسبت، مکان یا ایده حذف‌شده به بخش «سطل بازیافت» داخل برنامه منتقل می‌شود تا در صورت نیاز قابل بازیابی باشد یا به‌صورت دائمی حذف گردد. برای پاک کردن کامل همه اطلاعات، کافی است سطل بازیافت را خالی کرده، از بخش تنظیمات گوشی گزینه «پاک کردن داده‌ها» (Clear Data) را بزنید و پوشه <code>YAAD</code> را از ریشه حافظه دستگاه حذف نمایید.
@@ -839,7 +911,7 @@
     </article>
 
     <!-- Section 8: Narvan Team Broader Engineering Scope (Software, Industrial Supervision, Medical CRM, AI & IoT) -->
-    <article class="policy-card narvan-scope-card" id="narvan-iot-ai">
+    <article class="policy-card narvan-scope-card fa-only-policy" id="narvan-iot-ai">
       <h2>۸. حریم خصوصی در سایر محصولات و پروژه‌های مهندسی گروه فناوری نارون</h2>
       <p>
         علاوه بر اپلیکیشن «یاد»، <strong>گروه فناوری نارون (Narvan Team)</strong> سامانه‌های تخصصی نرم‌افزاری، هوش مصنوعی و اینترنت اشیاء را متناسب با سطح حساسیت داده هر حوزه مهندسی می‌کند:
@@ -861,7 +933,7 @@
     </article>
 
     <!-- Section 9: Contact Info -->
-    <article class="policy-card">
+    <article class="policy-card fa-only-policy">
       <h2>۹. توسعه‌دهنده و راه‌های ارتباط با پشتیبانی</h2>
       <p>
         اپلیکیشن «یاد» و راهکارهای معرفی‌شده در این وب‌سایت توسط <strong>گروه فناوری نارون (Narvan Team)</strong> طراحی و توسعه یافته‌اند. برای هرگونه پرسش، پیشنهاد یا راهنمایی مرتبط با حریم خصوصی و پشتیبانی، از راه‌های زیر با ما در ارتباط باشید:
@@ -924,7 +996,7 @@
         </ul>
       </div>
 
-      <div class="english-block">
+      <div class="english-block" id="english-permissions">
         <h3>4. Device Permissions &amp; Adaptive Battery-Saving GPS</h3>
         <p>Permissions are requested strictly on-demand when you use their corresponding features:</p>
         <ul>
@@ -936,7 +1008,7 @@
         </ul>
       </div>
 
-      <div class="english-block">
+      <div class="english-block" id="english-other">
         <h3>5. External Services &amp; Narvan Engineering Solutions (Enterprise, Healthcare, AI &amp; IoT)</h3>
         <ul>
           <li><strong>Map Display &amp; Reverse Geocoding (YAAD):</strong> Uses OpenStreetMap / Nominatim strictly when viewing maps or converting coordinates to readable addresses. No personal Google Maps API key is requested or stored.</li>
@@ -962,10 +1034,10 @@
     <div class="container footer-inner">
       <div style="display: flex; align-items: center; gap: 14px;">
         <img src="logo-horizontal.png" alt="گروه فناوری نارون" style="height: 34px; width: auto;" referrerpolicy="no-referrer" />
-        <span>© ۱۴۰۵ (2026) تمامی حقوق برای گروه فناوری نارون (Narvan Team) محفوظ است.</span>
+        <span data-i18n="p_ftr_copy">© ۱۴۰۵ (2026) تمامی حقوق برای گروه فناوری نارون (Narvan Team) محفوظ است.</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 20px; font-weight: 700;">
-        <a href="index.html" style="color: var(--narvan-teal);">صفحه اصلی سایت</a>
+        <a href="index.html" style="color: var(--narvan-teal);" data-i18n="p_ftr_home">صفحه اصلی سایت</a>
         <a href="mailto:info@narvanteam.ir" dir="ltr" style="color: var(--narvan-teal);">info@narvanteam.ir</a>
         <a href="mailto:narvanapplications@gmail.com" dir="ltr" style="color: var(--narvan-teal);">narvanapplications@gmail.com</a>
       </div>
@@ -973,6 +1045,91 @@
   </footer>
 
   <script>
+    var PRIVACY_I18N_EN = {
+      _title: 'Privacy Policy — YAAD App & Narvan Team (Narvan Technology Group)',
+      p_nav_yaad: 'YAAD Privacy',
+      p_cta_products: 'Explore Products',
+      pm_yaad: 'YAAD App Privacy',
+      pm_home: 'Back to Narvan Home',
+      p_hero_h1: 'Privacy Policy — <span class="yaad-highlight">YAAD</span> App &amp; <span class="narvan-highlight">Narvan Team</span>',
+      p_meta_prefix: 'Developer: Narvan Team (Narvan Technology Group) · Last Updated:',
+      p_summary: '<strong>YAAD</strong>, developed by <strong>Narvan Team</strong>, is a smart time-management assistant featuring voice reminders, schedule-linked multimedia ideas, occasions, and Geofence alerts. Our core principle across all software, AI, and IoT solutions is strict data confidentiality and ownership: <strong>in YAAD, 100% of your data is stored locally on your device, cloud backup services have been permanently removed, and zero personal data is ever transmitted to or sold to external servers.</strong> No account registration is required.',
+      p_ftr_copy: '© 2026 (1405) Narvan Team (Narvan Technology Group). All rights reserved.',
+      p_ftr_home: 'Back to Home'
+    };
+
+    var _pOriginalTitle = document.title;
+
+    function getPrivacyLanguage() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        if (q === 'en' || q === 'fa') return q;
+        var saved = localStorage.getItem('narvan_lang');
+        if (saved === 'en' || saved === 'fa') return saved;
+      } catch (e) {}
+      return 'fa';
+    }
+
+    function updatePrivacyDate(lang) {
+      try {
+        var now = new Date();
+        var el = document.getElementById('last-updated-date');
+        if (!el) return;
+        var enDate = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+        if (lang === 'en') {
+          el.textContent = enDate;
+        } else {
+          var faDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+          el.textContent = faDate + ' (' + enDate + ')';
+        }
+      } catch (e) {}
+    }
+
+    function applyPrivacyLanguage(lang) {
+      var isEn = lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'fa';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.title = isEn ? PRIVACY_I18N_EN._title : _pOriginalTitle;
+
+      var textNodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < textNodes.length; i++) {
+        var el = textNodes[i];
+        if (typeof el._faText === 'undefined') el._faText = el.textContent;
+        var key = el.getAttribute('data-i18n');
+        el.textContent = (isEn && PRIVACY_I18N_EN[key]) ? PRIVACY_I18N_EN[key] : el._faText;
+      }
+
+      var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+      for (var j = 0; j < htmlNodes.length; j++) {
+        var hel = htmlNodes[j];
+        if (typeof hel._faHtml === 'undefined') hel._faHtml = hel.innerHTML;
+        var hkey = hel.getAttribute('data-i18n-html');
+        hel.innerHTML = (isEn && PRIVACY_I18N_EN[hkey]) ? PRIVACY_I18N_EN[hkey] : hel._faHtml;
+      }
+
+      var toggleBtn = document.getElementById('lang-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = isEn ? 'فا' : 'EN';
+        toggleBtn.setAttribute('aria-label', isEn ? 'تغییر زبان به فارسی' : 'Switch language to English');
+      }
+
+      var mobileToggle = document.getElementById('mobile-lang-switch');
+      if (mobileToggle) {
+        mobileToggle.textContent = isEn ? 'تغییر زبان به فارسی (FA)' : 'Switch to English (EN)';
+      }
+
+      updatePrivacyDate(lang);
+    }
+
+    function togglePrivacyLanguage() {
+      var next = document.documentElement.lang === 'en' ? 'fa' : 'en';
+      try {
+        localStorage.setItem('narvan_lang', next);
+      } catch (e) {}
+      applyPrivacyLanguage(next);
+    }
+
     function togglePrivacyMobileMenu(btn) {
       var drawer = document.getElementById('privacy-mobile-drawer');
       if (!drawer) return;
@@ -987,15 +1144,7 @@
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
-    (function() {
-      try {
-        var now = new Date();
-        var faDate = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-        var enDate = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-        var el = document.getElementById('last-updated-date');
-        if (el) el.textContent = faDate + ' (' + enDate + ')';
-      } catch (e) {}
-    })();
+    applyPrivacyLanguage(getPrivacyLanguage());
   </script>
 </body>
 </html>

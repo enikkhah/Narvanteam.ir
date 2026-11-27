@@ -14,6 +14,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var storedLang = localStorage.getItem('narvan_lang');
+        var lang = (urlLang === 'en' || urlLang === 'fa') ? urlLang : (storedLang === 'en' ? 'en' : 'fa');
+        if (urlLang === 'en' || urlLang === 'fa') {
+          localStorage.setItem('narvan_lang', lang);
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       /* 60% Dominant Neutral Canvas (Google-style Crisp White & Alabaster) */
@@ -77,6 +92,10 @@
       color: var(--text-primary);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+    }
+
+    [dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
 
     a {
@@ -221,7 +240,35 @@
       gap: 10px;
       flex-shrink: 0;
       margin-inline-end: 20px;
-      padding-left: 8px;
+      padding-inline-end: 8px;
+    }
+
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--narvan-teal);
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      border-color: var(--narvan-teal);
+      background: var(--narvan-teal-soft);
+    }
+
+    .lang-toggle-btn:active {
+      transform: scale(0.97);
     }
 
     .mobile-menu-btn {
@@ -733,8 +780,8 @@
     }
 
     .yaad-privacy-item {
-      border-right: 3px solid var(--narvan-green);
-      padding-right: 12px;
+      border-inline-start: 3px solid var(--narvan-green);
+      padding-inline-start: 12px;
     }
 
     .yaad-privacy-item strong {
@@ -926,8 +973,8 @@
     }
 
     .audience-item {
-      border-right: 3px solid var(--narvan-amber);
-      padding-right: 12px;
+      border-inline-start: 3px solid var(--narvan-amber);
+      padding-inline-start: 12px;
     }
 
     .audience-item strong {
@@ -1037,8 +1084,8 @@
     }
 
     .medical-audience-item {
-      border-right: 3px solid #38BDF8;
-      padding-right: 12px;
+      border-inline-start: 3px solid #38BDF8;
+      padding-inline-start: 12px;
     }
 
     .medical-audience-item strong {
@@ -1225,7 +1272,7 @@
 
     .spec-row strong {
       color: var(--text-primary);
-      text-align: left;
+      text-align: end;
     }
 
     /* ==========================================================================
@@ -1690,7 +1737,12 @@
         height: 30px;
       }
       .header-actions .btn-complementary {
-        padding: 7px 11px;
+        padding: 7px 10px;
+        font-size: 0.76rem;
+      }
+      .lang-toggle-btn {
+        height: 36px;
+        padding: 0 9px;
         font-size: 0.78rem;
       }
       .hero h1 {
@@ -1840,18 +1892,19 @@
 
       <!-- Zone 2: Single-Line Navigation Links -->
       <nav class="nav-links" aria-label="منوی اصلی">
-        <a href="#services">حوزه‌های تخصصی</a>
-        <a href="#yaad-showcase">اپلیکیشن یاد</a>
-        <a href="#supervisor-showcase">نظارت کارگاهی</a>
-        <a href="#medical-crm-showcase">CRM پزشکان</a>
-        <a href="#projects">سایر پروژه‌ها</a>
-        <a href="privacy.html">حریم خصوصی</a>
-        <a href="#contact">تماس با ما</a>
+        <a href="#services" data-i18n="nav_services">حوزه‌های تخصصی</a>
+        <a href="#yaad-showcase" data-i18n="nav_yaad">اپلیکیشن یاد</a>
+        <a href="#supervisor-showcase" data-i18n="nav_supervisor">نظارت کارگاهی</a>
+        <a href="#medical-crm-showcase" data-i18n="nav_crm">CRM پزشکان</a>
+        <a href="#projects" data-i18n="nav_projects">سایر پروژه‌ها</a>
+        <a href="privacy.html" data-i18n="nav_privacy">حریم خصوصی</a>
+        <a href="#contact" data-i18n="nav_contact">تماس با ما</a>
       </nav>
 
-      <!-- Zone 3: Inward Soft Complementary Action Button + Mobile Menu Button -->
+      <!-- Zone 3: Inward Soft Complementary Action Button + Language Toggle + Mobile Menu Button -->
       <div class="header-actions">
-        <a href="#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
+        <a href="#yaad-showcase" class="btn btn-complementary" data-i18n="cta_products">مشاهده محصولات</a>
+        <button type="button" id="lang-toggle-btn" class="lang-toggle-btn" onclick="toggleSiteLanguage()" aria-label="Switch language to English">EN</button>
         <button type="button" class="mobile-menu-btn" aria-label="باز کردن منوی ناوبری" aria-expanded="false" onclick="toggleMainMobileMenu(this)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -1863,13 +1916,14 @@
     </div>
 
     <nav id="main-mobile-drawer" class="mobile-drawer" aria-label="منوی موبایل سایت نارون">
-      <a href="#services" onclick="closeMainMobileMenu()">حوزه‌های تخصصی</a>
-      <a href="#yaad-showcase" onclick="closeMainMobileMenu()">اپلیکیشن یاد (YAAD)</a>
-      <a href="#supervisor-showcase" onclick="closeMainMobileMenu()">سامانه نظارت کارگاهی</a>
-      <a href="#medical-crm-showcase" onclick="closeMainMobileMenu()">CRM پزشکان</a>
-      <a href="#projects" onclick="closeMainMobileMenu()">سایر پروژه‌ها</a>
-      <a href="privacy.html" onclick="closeMainMobileMenu()">سیاست حریم خصوصی</a>
-      <a href="#contact" onclick="closeMainMobileMenu()">تماس با ما</a>
+      <a href="#services" onclick="closeMainMobileMenu()" data-i18n="nav_services">حوزه‌های تخصصی</a>
+      <a href="#yaad-showcase" onclick="closeMainMobileMenu()" data-i18n="m_yaad">اپلیکیشن یاد (YAAD)</a>
+      <a href="#supervisor-showcase" onclick="closeMainMobileMenu()" data-i18n="m_supervisor">سامانه نظارت کارگاهی</a>
+      <a href="#medical-crm-showcase" onclick="closeMainMobileMenu()" data-i18n="nav_crm">CRM پزشکان</a>
+      <a href="#projects" onclick="closeMainMobileMenu()" data-i18n="nav_projects">سایر پروژه‌ها</a>
+      <a href="privacy.html" onclick="closeMainMobileMenu()" data-i18n="m_privacy">سیاست حریم خصوصی</a>
+      <a href="#contact" onclick="closeMainMobileMenu()" data-i18n="nav_contact">تماس با ما</a>
+      <a href="javascript:void(0)" id="mobile-lang-switch" onclick="toggleSiteLanguage(); closeMainMobileMenu();" style="color: var(--narvan-teal); background: var(--narvan-teal-soft);">Switch to English (EN)</a>
     </nav>
   </header>
 
@@ -1880,26 +1934,26 @@
         <div class="hero-grid">
           <div>
             <div class="hero-kicker">
-              <span>گروه فناوری نارون · Narvan Technology Group</span>
+              <span data-i18n="hero_kicker">گروه فناوری نارون · Narvan Technology Group</span>
             </div>
-            <h1>
+            <h1 data-i18n-html="hero_h1">
               راهکارهای هوشمند؛ از <span class="highlight-teal">نرم‌افزار و هوش مصنوعی</span> تا <span class="highlight-green">دنیای فیزیکی</span>
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-i18n-html="hero_lead">
               ما در <strong>گروه فناوری نارون (Narvan Team)</strong> سامانه‌های نرم‌افزاری، اپلیکیشن‌های موبایل با معماری محلی (Local-First)، مدل‌های کاربردی هوش مصنوعی و کنترلرهای سخت‌افزاری اینترنت اشیاء (IoT) را با تمرکز بر پایداری، امنیت داده و تجربه کاربری مهندسی می‌کنیم.
             </p>
             <div class="hero-cta-row">
-              <a href="#yaad-showcase" class="btn btn-complementary">مشاهده محصولات</a>
-              <a href="#supervisor-showcase" class="btn btn-outline">سامانه نظارت کارگاهی</a>
-              <a href="#medical-crm-showcase" class="btn btn-outline">CRM بیماران (ویژه پزشکان)</a>
-              <a href="privacy.html" class="btn btn-outline">حریم خصوصی</a>
+              <a href="#yaad-showcase" class="btn btn-complementary" data-i18n="cta_products">مشاهده محصولات</a>
+              <a href="#supervisor-showcase" class="btn btn-outline" data-i18n="m_supervisor">سامانه نظارت کارگاهی</a>
+              <a href="#medical-crm-showcase" class="btn btn-outline" data-i18n="hero_cta_crm">CRM بیماران (ویژه پزشکان)</a>
+              <a href="privacy.html" class="btn btn-outline" data-i18n="nav_privacy">حریم خصوصی</a>
             </div>
             <div class="hero-meta">
-              <span>توسعه نرم‌افزارهای وب و موبایل</span>
+              <span data-i18n="hero_meta_1">توسعه نرم‌افزارهای وب و موبایل</span>
               <span aria-hidden="true">·</span>
-              <span>پردازش هوشمند و محلی (On-Device AI)</span>
+              <span data-i18n="hero_meta_2">پردازش هوشمند و محلی (On-Device AI)</span>
               <span aria-hidden="true">·</span>
-              <span>سخت‌افزارهای امبدد و IoT</span>
+              <span data-i18n="hero_meta_3">سخت‌افزارهای امبدد و IoT</span>
             </div>
           </div>
 
@@ -1912,24 +1966,24 @@
                 referrerpolicy="no-referrer"
               />
             </div>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600;">
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600;" data-i18n="hero_card_title">
               پیوند ریشه ها با مهندسی دیجیتال
             </p>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;" data-i18n="hero_card_sub">
               تلفیق برگ‌های سبز حیات با پیکسل‌های کهربایی دنیای فناوری
             </p>
             <div class="hero-pillars-bar">
               <div class="pillar-mini p-green">
-                <strong>نرم‌افزار</strong>
-                <span>وب و موبایل</span>
+                <strong data-i18n="pillar_sw_t">نرم‌افزار</strong>
+                <span data-i18n="pillar_sw_s">وب و موبایل</span>
               </div>
               <div class="pillar-mini p-indigo">
-                <strong>هوش مصنوعی</strong>
-                <span>پردازش لبه و داده</span>
+                <strong data-i18n="pillar_ai_t">هوش مصنوعی</strong>
+                <span data-i18n="pillar_ai_s">پردازش لبه و داده</span>
               </div>
               <div class="pillar-mini p-amber">
-                <strong>اینترنت اشیاء</strong>
-                <span>سخت‌افزار هوشمند</span>
+                <strong data-i18n="pillar_iot_t">اینترنت اشیاء</strong>
+                <span data-i18n="pillar_iot_s">سخت‌افزار هوشمند</span>
               </div>
             </div>
           </div>
@@ -1938,20 +1992,20 @@
         <!-- Full-Width Quantitative Proof Strip -->
         <div class="metrics-strip tabular">
           <div class="metric-item">
-            <div class="metric-val">۱۰۰٪ محلی</div>
-            <div class="metric-label">ذخیره‌سازی و پشتیبان‌گیری خودکار در پوشه <code>YAAD</code> دستگاه (اپ یاد)</div>
+            <div class="metric-val" data-i18n="m1_v">۱۰۰٪ محلی</div>
+            <div class="metric-label" data-i18n-html="m1_l">ذخیره‌سازی و پشتیبان‌گیری خودکار در پوشه <code>YAAD</code> دستگاه (اپ یاد)</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">حذف فضای ابری</div>
-            <div class="metric-label">بدون ثبت‌نام، بدون ارسال داده به سرور ابری و بدون تبلیغات (اپ یاد)</div>
+            <div class="metric-val" data-i18n="m2_v">حذف فضای ابری</div>
+            <div class="metric-label" data-i18n="m2_l">بدون ثبت‌نام، بدون ارسال داده به سرور ابری و بدون تبلیغات (اپ یاد)</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">GPS تطبیقی</div>
-            <div class="metric-label">پایش هوشمند و غیردائمی (۱۵ ثانیه تا ۵ دقیقه) بدون دریافت کلید نقشه</div>
+            <div class="metric-val" data-i18n="m3_v">GPS تطبیقی</div>
+            <div class="metric-label" data-i18n="m3_l">پایش هوشمند و غیردائمی (۱۵ ثانیه تا ۵ دقیقه) بدون دریافت کلید نقشه</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val">۳ ستون مهندسی</div>
-            <div class="metric-label">هم‌گرایی نرم‌افزار، هوش مصنوعی و سخت‌افزارهای IoT</div>
+            <div class="metric-val" data-i18n="m4_v">۳ ستون مهندسی</div>
+            <div class="metric-label" data-i18n="m4_l">هم‌گرایی نرم‌افزار، هوش مصنوعی و سخت‌افزارهای IoT</div>
           </div>
         </div>
       </div>
@@ -1962,10 +2016,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">توانمندی‌های مهندسی</span>
-            <h2 class="section-title">ستون‌های سه‌گانه فعالیت گروه فناوری نارون</h2>
+            <span class="section-kicker" data-i18n="srv_kicker">توانمندی‌های مهندسی</span>
+            <h2 class="section-title" data-i18n="srv_title">ستون‌های سه‌گانه فعالیت گروه فناوری نارون</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="srv_desc">
             راهکارهای ما از لایه رابط کاربری موبایل و وب تا الگوریتم‌های پردازشی و بردهای الکترونیکی کنترل تجهیزات را به‌صورت یکپارچه پوشش می‌دهد.
           </p>
         </div>
@@ -1979,15 +2033,15 @@
                   <line x1="12" y1="18" x2="12.01" y2="18"></line>
                 </svg>
               </div>
-              <h3>۰۱. مهندسی نرم‌افزار و موبایل</h3>
-              <p>
+              <h3 data-i18n="srv1_t">۰۱. مهندسی نرم‌افزار و موبایل</h3>
+              <p data-i18n="srv1_p">
                 طراحی و توسعه اپلیکیشن‌های اندرویدی، وب‌اپلیکیشن‌های پیشرو (PWA) و سامانه‌های سازمانی با تمرکز بر معماری Local-First، سرعت اجرا و رابط کاربری استاندارد.
               </p>
             </div>
             <div class="service-specs">
-              <span>• ذخیره‌سازی امن محلی و پشتیبان‌گیری خودکار روی دستگاه</span>
-              <span>• طراحی واکنش‌گرا و بهینه‌سازی مصرف باتری در اندروید</span>
-              <span>• پایپ‌لاین‌های یکپارچه بیلد و انتشار خودکار</span>
+              <span data-i18n="srv1_s1">• ذخیره‌سازی امن محلی و پشتیبان‌گیری خودکار روی دستگاه</span>
+              <span data-i18n="srv1_s2">• طراحی واکنش‌گرا و بهینه‌سازی مصرف باتری در اندروید</span>
+              <span data-i18n="srv1_s3">• پایپ‌لاین‌های یکپارچه بیلد و انتشار خودکار</span>
             </div>
           </article>
 
@@ -2001,15 +2055,15 @@
                   <line x1="8" y1="22" x2="16" y2="22"></line>
                 </svg>
               </div>
-              <h3>۰۲. هوش مصنوعی و پردازش لبه</h3>
-              <p>
+              <h3 data-i18n="srv2_t">۰۲. هوش مصنوعی و پردازش لبه</h3>
+              <p data-i18n="srv2_p">
                 پیاده‌سازی سیستم‌های تبدیل گفتار به متن، دسته‌بندی هوشمند، تحلیل داده‌های تله‌متری و خودکارسازی فرآیندها بدون به خطر انداختن حریم خصوصی کاربران.
               </p>
             </div>
             <div class="service-specs">
-              <span>• پردازش گفتار و دستورات صوتی فارسی</span>
-              <span>• الگوریتم‌های پایش تطبیقی و کم‌مصرف (Adaptive Polling)</span>
-              <span>• تحلیل هوشمند داده‌های سنسورهای صنعتی و پیش‌بینی خطا</span>
+              <span data-i18n="srv2_s1">• پردازش گفتار و دستورات صوتی فارسی</span>
+              <span data-i18n="srv2_s2">• الگوریتم‌های پایش تطبیقی و کم‌مصرف (Adaptive Polling)</span>
+              <span data-i18n="srv2_s3">• تحلیل هوشمند داده‌های سنسورهای صنعتی و پیش‌بینی خطا</span>
             </div>
           </article>
 
@@ -2029,15 +2083,15 @@
                   <line x1="1" y1="14" x2="4" y2="14"></line>
                 </svg>
               </div>
-              <h3>۰۳. اینترنت اشیاء (IoT) و سخت‌افزار</h3>
-              <p>
+              <h3 data-i18n="srv3_t">۰۳. اینترنت اشیاء (IoT) و سخت‌افزار</h3>
+              <p data-i18n="srv3_p">
                 طراحی سیستم‌های نهفته (Embedded Systems)، کنترلرهای هوشمند محیطی و اتوماسیون صنعتی مبتنی بر میکروکنترلرها و ماژول‌های مخابراتی GSM/SMS و شبکه.
               </p>
             </div>
             <div class="service-specs">
-              <span>• کنترل از راه دور پمپ‌ها، رله‌ها و تجهیزات صنعتی</span>
-              <span>• ثبت پیوسته دما، رطوبت، فشار و پارامترهای محیطی</span>
-              <span>• عملکرد پایدار در محیط‌های فاقد اینترنت پایدار</span>
+              <span data-i18n="srv3_s1">• کنترل از راه دور پمپ‌ها، رله‌ها و تجهیزات صنعتی</span>
+              <span data-i18n="srv3_s2">• ثبت پیوسته دما، رطوبت، فشار و پارامترهای محیطی</span>
+              <span data-i18n="srv3_s3">• عملکرد پایدار در محیط‌های فاقد اینترنت پایدار</span>
             </div>
           </article>
         </div>
@@ -2049,10 +2103,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">محصول پرچمدار گروه فناوری نارون</span>
-            <h2 class="section-title">اپلیکیشن «یاد» (YAAD)؛ یادآور آنچه مهم است</h2>
+            <span class="section-kicker" data-i18n="yaad_kicker">محصول پرچمدار گروه فناوری نارون</span>
+            <h2 class="section-title" data-i18n="yaad_title">اپلیکیشن «یاد» (YAAD)؛ یادآور آنچه مهم است</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="yaad_desc">
             دستیار جامع مدیریت یادآورها، ایده‌های چندرسانه‌ای، مناسبت‌های تقویم شمسی و رادار حصار مکانی هوشمند با ذخیره‌سازی ۱۰۰٪ محلی روی دستگاه شما.
           </p>
         </div>
@@ -2066,37 +2120,37 @@
                   <img src="yaad-logo.svg" alt="لوگوی رسمی اپلیکیشن یاد (YAAD)" referrerpolicy="no-referrer" />
                 </div>
                 <div>
-                  <h3>اپلیکیشن هوشمند «یاد» (نسخه ۱.۲.۱۱)</h3>
-                  <div class="yaad-sub">YAAD; Reminding What Matters · محصول گروه فناوری نارون</div>
+                  <h3 data-i18n="yaad_ver">اپلیکیشن هوشمند «یاد» (نسخه ۱.۲.۱۱)</h3>
+                  <div class="yaad-sub" data-i18n="yaad_sub">YAAD; Reminding What Matters · محصول گروه فناوری نارون</div>
                 </div>
               </div>
 
-              <p class="yaad-desc-text">
+              <p class="yaad-desc-text" data-i18n-html="yaad_body">
                 اپلیکیشن «یاد» با ترکیب <strong>تایم‌لاین زنده روزانه</strong>، <strong>ثبت سریع صوتی با ساعت غلتکی</strong>، <strong>رادار قطبی حصار مکانی (Geofence)</strong> و <strong>دفترچه ایده‌های چندرسانه‌ای</strong> طراحی شده است. در نسخه جدید، <strong>سرویس‌های پشتیبان ابری به‌طور کامل حذف شده‌اند</strong>؛ تمامی داده‌ها بدون نیاز به ثبت‌نام در حافظه داخلی گوشی ذخیره شده و پس از هر تغییر و هنگام خروج، به‌صورت خودکار در پوشه <code>YAAD</code> در ریشه حافظه پشتیبان‌گیری و بازیابی می‌شوند. همچنین با تفکیک هوشمند صدا، در زمان باز بودن برنامه زنگ هشدار صرفاً از طریق اعلان اندروید (تابع ولوم نوتیفیکیشن) پخش می‌شود تا هیچ‌گونه اکو یا تداخل صوتی رخ ندهد.
               </p>
 
               <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                <a href="privacy.html" class="btn btn-yaad">سند کامل حریم خصوصی اپ یاد ←</a>
-                <a href="#contact" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">دریافت و پشتیبانی اپلیکیشن</a>
+                <a href="privacy.html" class="btn btn-yaad" data-i18n="yaad_btn_privacy">سند کامل حریم خصوصی اپ یاد ←</a>
+                <a href="#contact" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);" data-i18n="yaad_btn_support">دریافت و پشتیبانی اپلیکیشن</a>
               </div>
             </div>
 
             <div class="yaad-feature-grid">
               <div class="yaad-feat-box">
-                <strong>اعلان بدون اکو و تعویق خودکار</strong>
-                <span>پخش زنگ با ولوم نوتیفیکیشن، کلیدهای انجام شد / تعویق ۱۵ دقیقه / ویرایش و توقف خودکار پس از ۱ دقیقه بی‌پاسخ</span>
+                <strong data-i18n="yf1_t">اعلان بدون اکو و تعویق خودکار</strong>
+                <span data-i18n="yf1_s">پخش زنگ با ولوم نوتیفیکیشن، کلیدهای انجام شد / تعویق ۱۵ دقیقه / ویرایش و توقف خودکار پس از ۱ دقیقه بی‌پاسخ</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>رادار قطبی و GPS تطبیقی</strong>
-                <span>پایش غیردائمی (۱۵ ثانیه تا ۵ دقیقه) صرفاً هنگام وجود حصار فعال + نقشه OpenStreetMap بدون نیاز به کلید نقشه</span>
+                <strong data-i18n="yf2_t">رادار قطبی و GPS تطبیقی</strong>
+                <span data-i18n="yf2_s">پایش غیردائمی (۱۵ ثانیه تا ۵ دقیقه) صرفاً هنگام وجود حصار فعال + نقشه OpenStreetMap بدون نیاز به کلید نقشه</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>ایده‌ها با منوی یادآور و ساعت غلتکی</strong>
-                <span>ثبت متن، صدا، عکس، ویدیو و دست‌خط + تنظیم مستقیم یادآور از منوی بازشو پایین ایده و آمار عملکرد محلی</span>
+                <strong data-i18n="yf3_t">ایده‌ها با منوی یادآور و ساعت غلتکی</strong>
+                <span data-i18n="yf3_s">ثبت متن، صدا، عکس، ویدیو و دست‌خط + تنظیم مستقیم یادآور از منوی بازشو پایین ایده و آمار عملکرد محلی</span>
               </div>
               <div class="yaad-feat-box">
-                <strong>پشتیبان خودکار در پوشه YAAD</strong>
-                <span>حذف کامل فضای ابری، بازیابی بی‌وقفه از ریشه حافظه، سطل بازیافت امن و همگام‌سازی اختیاری تقویم گوگل</span>
+                <strong data-i18n="yf4_t">پشتیبان خودکار در پوشه YAAD</strong>
+                <span data-i18n="yf4_s">حذف کامل فضای ابری، بازیابی بی‌وقفه از ریشه حافظه، سطل بازیافت امن و همگام‌سازی اختیاری تقویم گوگل</span>
               </div>
             </div>
           </div>
@@ -2104,36 +2158,36 @@
           <!-- YAAD Privacy Alignment Strip -->
           <div class="yaad-privacy-bar">
             <div class="yaad-privacy-item">
-              <strong>حذف کامل پشتیبان ابری</strong>
-              <span>ذخیره و بازیابی خودکار پشتیبان صرفاً در ریشه حافظه دستگاه (پوشه <code>YAAD</code>)</span>
+              <strong data-i18n="yp1_t">حذف کامل پشتیبان ابری</strong>
+              <span data-i18n-html="yp1_s">ذخیره و بازیابی خودکار پشتیبان صرفاً در ریشه حافظه دستگاه (پوشه <code>YAAD</code>)</span>
             </div>
             <div class="yaad-privacy-item">
-              <strong>کنترل کامل موقعیت مکانی</strong>
-              <span>GPS همیشه روشن نیست؛ صرفاً با روشن بودن رادار و وجود حصار فعال کار می‌کند</span>
+              <strong data-i18n="yp2_t">کنترل کامل موقعیت مکانی</strong>
+              <span data-i18n="yp2_s">GPS همیشه روشن نیست؛ صرفاً با روشن بودن رادار و وجود حصار فعال کار می‌کند</span>
             </div>
             <div class="yaad-privacy-item">
-              <strong>ساختار شفاف نوتیفیکیشن</strong>
-              <span>کلیک روی بدنه اعلان مستقیماً تایم‌لاین را باز کرده و با ولوم نوتیفیکیشن هماهنگ است</span>
+              <strong data-i18n="yp3_t">ساختار شفاف نوتیفیکیشن</strong>
+              <span data-i18n="yp3_s">کلیک روی بدنه اعلان مستقیماً تایم‌لاین را باز کرده و با ولوم نوتیفیکیشن هماهنگ است</span>
             </div>
             <div class="yaad-privacy-item">
-              <strong>آمار محلی و سطل بازیافت</strong>
-              <span>محاسبه آمار روی دستگاه، بدون تبلیغات، بدون کلید Google Maps و همگام‌سازی اختیاری گوگل</span>
+              <strong data-i18n="yp4_t">آمار محلی و سطل بازیافت</strong>
+              <span data-i18n="yp4_s">محاسبه آمار روی دستگاه، بدون تبلیغات، بدون کلید Google Maps و همگام‌سازی اختیاری گوگل</span>
             </div>
           </div>
 
           <!-- Interactive 12-Screenshot Gallery Header & Filter Bar -->
           <div class="yaad-gallery-header">
             <div>
-              <div class="yaad-gallery-title">گالری محیط کاربری اپلیکیشن یاد (۱۲ تصویر واقعی از محیط برنامه)</div>
-              <div class="yaad-gallery-subtitle">برای بزرگ‌نمایی و بررسی دقیق‌تر هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
+              <div class="yaad-gallery-title" data-i18n="yg_title">گالری محیط کاربری اپلیکیشن یاد (۱۲ تصویر واقعی از محیط برنامه)</div>
+              <div class="yaad-gallery-subtitle" data-i18n="yg_sub">برای بزرگ‌نمایی و بررسی دقیق‌تر هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
             </div>
 
             <div class="yaad-screen-tabs" role="tablist" aria-label="فیلتر تصاویر محیط اپلیکیشن یاد">
-              <button type="button" class="yaad-screen-tab active" onclick="filterYaadScreens('all', this)">همه نماها (۱۲)</button>
-              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('timeline', this)">تایم‌لاین و یادآورها (۴)</button>
-              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('geofence', this)">رادار و حصار مکانی GPS (۴)</button>
-              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('ideas', this)">ثبت ایده و افکار (۲)</button>
-              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('occasions', this)">مناسبت‌ها و تولد (۲)</button>
+              <button type="button" class="yaad-screen-tab active" onclick="filterYaadScreens('all', this)" data-i18n="yt_all">همه نماها (۱۲)</button>
+              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('timeline', this)" data-i18n="yt_tl">تایم‌لاین و یادآورها (۴)</button>
+              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('geofence', this)" data-i18n="yt_geo">رادار و حصار مکانی GPS (۴)</button>
+              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('ideas', this)" data-i18n="yt_ideas">ثبت ایده و افکار (۲)</button>
+              <button type="button" class="yaad-screen-tab" onclick="filterYaadScreens('occasions', this)" data-i18n="yt_occ">مناسبت‌ها و تولد (۲)</button>
             </div>
           </div>
 
@@ -2150,8 +2204,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۱. تایم‌لاین هوشمند روزانه</div>
-              <div class="screen-caption-desc">نمایش خط زمان «اکنون»، شمارش معکوس یادآور بعدی و تفکیک کارهای انجام‌شده</div>
+              <div class="screen-caption-title" data-i18n="ys1_t">۱. تایم‌لاین هوشمند روزانه</div>
+              <div class="screen-caption-desc" data-i18n="ys1_d">نمایش خط زمان «اکنون»، شمارش معکوس یادآور بعدی و تفکیک کارهای انجام‌شده</div>
             </div>
 
             <!-- Screen 2: Quick Reminder & Wheel Picker -->
@@ -2165,8 +2219,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۲. ثبت سریع و ساعت غلتکی</div>
-              <div class="screen-caption-desc">ورودی صوتی، انتخابگر ساعت غلتکی، میانبرهای زمانی (+۵ دقیقه، فردا ۹ صبح) و تاریخ شمسی</div>
+              <div class="screen-caption-title" data-i18n="ys2_t">۲. ثبت سریع و ساعت غلتکی</div>
+              <div class="screen-caption-desc" data-i18n="ys2_d">ورودی صوتی، انتخابگر ساعت غلتکی، میانبرهای زمانی (+۵ دقیقه، فردا ۹ صبح) و تاریخ شمسی</div>
             </div>
 
             <!-- Screen 3: Live Polar Radar Geofence -->
@@ -2180,8 +2234,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۳. رادار قطبی زنده حصار مکانی</div>
-              <div class="screen-caption-desc">نمایش زنده جهت و بردار خروج از محدوده مکانی همراه با فاصله لحظه‌ای و مسیریابی</div>
+              <div class="screen-caption-title" data-i18n="ys3_t">۳. رادار قطبی زنده حصار مکانی</div>
+              <div class="screen-caption-desc" data-i18n="ys3_d">نمایش زنده جهت و بردار خروج از محدوده مکانی همراه با فاصله لحظه‌ای و مسیریابی</div>
             </div>
 
             <!-- Screen 4: Geofence Radius & Trigger Settings -->
@@ -2195,8 +2249,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۴. تنظیم شعاع حصار مکانی</div>
-              <div class="screen-caption-desc">تعیین شعاع دقیق از ۱۰۰ متر تا ۲۵ کیلومتر و انتخاب شرط هشدار ورود، خروج یا هر دو</div>
+              <div class="screen-caption-title" data-i18n="ys4_t">۴. تنظیم شعاع حصار مکانی</div>
+              <div class="screen-caption-desc" data-i18n="ys4_d">تعیین شعاع دقیق از ۱۰۰ متر تا ۲۵ کیلومتر و انتخاب شرط هشدار ورود، خروج یا هر دو</div>
             </div>
 
             <!-- Screen 5: Idea Capture Modal -->
@@ -2210,8 +2264,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۵. ثبت ایده چندرسانه‌ای</div>
-              <div class="screen-caption-desc">ثبت متن، تایپ صوتی، صدا، عکس، ویدیو و نقاشی دست‌خط + تنظیم مستقیم یادآور برای ایده</div>
+              <div class="screen-caption-title" data-i18n="ys5_t">۵. ثبت ایده چندرسانه‌ای</div>
+              <div class="screen-caption-desc" data-i18n="ys5_d">ثبت متن، تایپ صوتی، صدا، عکس، ویدیو و نقاشی دست‌خط + تنظیم مستقیم یادآور برای ایده</div>
             </div>
 
             <!-- Screen 6: Ideas List View -->
@@ -2225,8 +2279,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۶. سازماندهی ایده‌ها و افکار</div>
-              <div class="screen-caption-desc">دسته‌بندی ایده‌ها (کاری، خانواده، شخصی) با نمایش زمان یادآور متصل به هر ایده</div>
+              <div class="screen-caption-title" data-i18n="ys6_t">۶. سازماندهی ایده‌ها و افکار</div>
+              <div class="screen-caption-desc" data-i18n="ys6_d">دسته‌بندی ایده‌ها (کاری، خانواده، شخصی) با نمایش زمان یادآور متصل به هر ایده</div>
             </div>
 
             <!-- Screen 7: Occasions & Important Dates -->
@@ -2240,8 +2294,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۷. مناسبت‌ها و تاریخ‌های مهم</div>
-              <div class="screen-caption-desc">فیلتر تب‌بندی تولد و سالگرد ازدواج همراه با شمارش معکوس روزهای مانده تا مناسبت</div>
+              <div class="screen-caption-title" data-i18n="ys7_t">۷. مناسبت‌ها و تاریخ‌های مهم</div>
+              <div class="screen-caption-desc" data-i18n="ys7_d">فیلتر تب‌بندی تولد و سالگرد ازدواج همراه با شمارش معکوس روزهای مانده تا مناسبت</div>
             </div>
 
             <!-- Screen 8: Birthday / Occasion Registration Modal -->
@@ -2255,8 +2309,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۸. ثبت تولد و محاسبه سن</div>
-              <div class="screen-caption-desc">ثبت تاریخ تولد و سالگردها به شمسی با قابلیت محاسبه خودکار سن و تنظیم هشدار</div>
+              <div class="screen-caption-title" data-i18n="ys8_t">۸. ثبت تولد و محاسبه سن</div>
+              <div class="screen-caption-desc" data-i18n="ys8_d">ثبت تاریخ تولد و سالگردها به شمسی با قابلیت محاسبه خودکار سن و تنظیم هشدار</div>
             </div>
 
             <!-- Screen 9: GPS Location Capture & Camera Attachment -->
@@ -2270,8 +2324,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۹. ثبت مکان GPS و عکس محل</div>
-              <div class="screen-caption-desc">دریافت مختصات دقیق از ماهواره GPS و پیوست عکس زنده با دوربین یا از گالری</div>
+              <div class="screen-caption-title" data-i18n="ys9_t">۹. ثبت مکان GPS و عکس محل</div>
+              <div class="screen-caption-desc" data-i18n="ys9_d">دریافت مختصات دقیق از ماهواره GPS و پیوست عکس زنده با دوربین یا از گالری</div>
             </div>
 
             <!-- Screen 10: Geofence Alert Modal -->
@@ -2285,8 +2339,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۱۰. هشدار تمام‌صفحه حصار مکانی</div>
-              <div class="screen-caption-desc">اعلان هوشمند ورود/خروج مکانی با کلیدهای عملیاتی توقف، قطع صدا، ویرایش و مسیریابی</div>
+              <div class="screen-caption-title" data-i18n="ys10_t">۱۰. هشدار تمام‌صفحه حصار مکانی</div>
+              <div class="screen-caption-desc" data-i18n="ys10_d">اعلان هوشمند ورود/خروج مکانی با کلیدهای عملیاتی توقف، قطع صدا، ویرایش و مسیریابی</div>
             </div>
 
             <!-- Screen 11: Quick 4-Action Floating Menu -->
@@ -2300,8 +2354,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۱۱. منوی دسترسی سریع چهارگانه</div>
-              <div class="screen-caption-desc">ثبت آنی یادآور، مناسبت، ایده و موقعیت مکانی تنها با یک لمس از کلید شناور</div>
+              <div class="screen-caption-title" data-i18n="ys11_t">۱۱. منوی دسترسی سریع چهارگانه</div>
+              <div class="screen-caption-desc" data-i18n="ys11_d">ثبت آنی یادآور، مناسبت، ایده و موقعیت مکانی تنها با یک لمس از کلید شناور</div>
             </div>
 
             <!-- Screen 12: Splash Screen -->
@@ -2315,8 +2369,8 @@
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <div class="screen-caption-title">۱۲. هویت بصری اپ یاد (v1.2.11)</div>
-              <div class="screen-caption-desc">صفحه آغازین رسمی «یاد؛ یادآور آنچه مهم است | YAAD; Reminding What Matters»</div>
+              <div class="screen-caption-title" data-i18n="ys12_t">۱۲. هویت بصری اپ یاد (v1.2.11)</div>
+              <div class="screen-caption-desc" data-i18n="ys12_d">صفحه آغازین رسمی «یاد؛ یادآور آنچه مهم است | YAAD; Reminding What Matters»</div>
             </div>
           </div>
         </div>
@@ -2325,10 +2379,10 @@
         <div id="supervisor-showcase" style="padding-top: 24px; margin-bottom: 56px;">
           <div class="section-header" style="margin-bottom: 32px;">
             <div>
-              <span class="section-kicker">راهکار سازمانی و صنعتی اجرا شده توسط گروه فناوری نارون</span>
-              <h2 class="section-title">سامانه و اپلیکیشن نظارت کارگاهی (سامانه بازساز)</h2>
+              <span class="section-kicker" data-i18n="sup_kicker">راهکار سازمانی و صنعتی اجرا شده توسط گروه فناوری نارون</span>
+              <h2 class="section-title" data-i18n="sup_title">سامانه و اپلیکیشن نظارت کارگاهی (سامانه بازساز)</h2>
             </div>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="sup_desc">
               پلتفرم تخصصی مدیریت بازرسی‌های میدانی، ثبت گزارشات روزانه مهندسی، کنترل پروژه، ردیابی عدم انطباق‌ها (NCR) و مستندسازی کارگاه‌های صنعتی، فولادی و عمرانی.
             </p>
           </div>
@@ -2337,9 +2391,9 @@
             <div class="yaad-spotlight-top">
               <div>
                 <div class="supervisor-badge-row">
-                  <span class="supervisor-sector-tag">پروژه‌های صنعتی، فولادی و EPC</span>
-                  <span class="supervisor-sector-tag">مهندسین مشاور و دستگاه نظارت</span>
-                  <span class="supervisor-sector-tag">کنترل پروژه و دفاتر فنی</span>
+                  <span class="supervisor-sector-tag" data-i18n="sup_tag1">پروژه‌های صنعتی، فولادی و EPC</span>
+                  <span class="supervisor-sector-tag" data-i18n="sup_tag2">مهندسین مشاور و دستگاه نظارت</span>
+                  <span class="supervisor-sector-tag" data-i18n="sup_tag3">کنترل پروژه و دفاتر فنی</span>
                 </div>
 
                 <div class="yaad-brand-lockup">
@@ -2352,37 +2406,37 @@
                     </svg>
                   </div>
                   <div>
-                    <h3>سامانه جامع نظارت کارگاهی و کنترل مهندسی «بازساز»</h3>
+                    <h3 data-i18n="sup_h3">سامانه جامع نظارت کارگاهی و کنترل مهندسی «بازساز»</h3>
                     <div class="yaad-sub" style="color: #FBBF24;">Industrial Site Supervision, QA/QC &amp; Project Control Suite</div>
                   </div>
                 </div>
 
-                <p class="yaad-desc-text">
+                <p class="yaad-desc-text" data-i18n-html="sup_body">
                   <strong>سامانه و اپلیکیشن نظارت کارگاهی نارون</strong> با هدف حذف کاغذبازی در کارگاه‌های بزرگ صنعتی و ایجاد شفافیت لحظه‌ای میان <strong>کارفرما، مهندسین مشاور (دستگاه نظارت) و پیمانکاران اجرایی</strong> طراحی و در پروژه‌های عظیم صنعتی (نظیر پروژه‌های نورد گرم فولاد مبارکه) پیاده‌سازی شده است. مهندسین ناظر مقیم در ۵ دیسیپلین تخصصی می‌توانند گزارش‌های روزانه، مستندات تصویری، مختصات GPS زون‌های بازرسی، آمار نیروی انسانی و دستورکارهای عدم انطباق (<code>NCR</code>) را در لحظه ثبت کرده و خروجی رسمی <strong>PDF</strong> و <strong>Excel</strong> منطبق با برنامه زمان‌بندی (<code>P6 / MSP</code>) دریافت کنند.
                 </p>
 
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <a href="#contact" class="btn btn-yaad" style="background-color: var(--narvan-amber); color: #0F172A;" onclick="selectSupervisorTopic()">درخواست دمو و استقرار سازمانی ←</a>
-                  <a href="#supervisor-screens-container" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">مشاهده ۸ تصویر واقعی محیط سامانه</a>
+                  <a href="#contact" class="btn btn-yaad" style="background-color: var(--narvan-amber); color: #0F172A;" onclick="selectSupervisorTopic()" data-i18n="sup_cta1">درخواست دمو و استقرار سازمانی ←</a>
+                  <a href="#supervisor-screens-container" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);" data-i18n="sup_cta2">مشاهده ۸ تصویر واقعی محیط سامانه</a>
                 </div>
               </div>
 
               <div class="yaad-feature-grid">
                 <div class="yaad-feat-box">
-                  <strong>پوشش ۵ دیسیپلین تخصصی مهندسی</strong>
-                  <span>سیویل و سازه، مکانیک نصب تجهیزات، مکانیک سیالات و پایپینگ، برق و ابزار دقیق، و بازرسی جوش و رنگ</span>
+                  <strong data-i18n="sf1_t">پوشش ۵ دیسیپلین تخصصی مهندسی</strong>
+                  <span data-i18n="sf1_s">سیویل و سازه، مکانیک نصب تجهیزات، مکانیک سیالات و پایپینگ، برق و ابزار دقیق، و بازرسی جوش و رنگ</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong>کنترل پروژه، P6/MSP و منحنی S-Curve</strong>
-                  <span>پایش پیشرفت فیزیکی برنامه در برابر واقعی، مدیریت اسناد پیمان و صدور گزارش ماهانه PDF و Excel</span>
+                  <strong data-i18n="sf2_t">کنترل پروژه، P6/MSP و منحنی S-Curve</strong>
+                  <span data-i18n="sf2_s">پایش پیشرفت فیزیکی برنامه در برابر واقعی، مدیریت اسناد پیمان و صدور گزارش ماهانه PDF و Excel</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong>مدیریت عیوب فنی و عدم انطباق (NCR)</strong>
-                  <span>رهگیری کامل وضعیت نواقص (باز، در حال اقدام، رفع‌شده و تأیید ناظر) همراه با مستندات تصویری</span>
+                  <strong data-i18n="sf3_t">مدیریت عیوب فنی و عدم انطباق (NCR)</strong>
+                  <span data-i18n="sf3_s">رهگیری کامل وضعیت نواقص (باز، در حال اقدام، رفع‌شده و تأیید ناظر) همراه با مستندات تصویری</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong>نقشه GPS کارگاه و ماشین‌حساب مهندسی</strong>
-                  <span>ثبت موقعیت ماهواره‌ای زون‌های پروژه + ماشین‌حساب مهندسی شناور با بانک فرمول‌های تخصصی کارگاهی</span>
+                  <strong data-i18n="sf4_t">نقشه GPS کارگاه و ماشین‌حساب مهندسی</strong>
+                  <span data-i18n="sf4_s">ثبت موقعیت ماهواره‌ای زون‌های پروژه + ماشین‌حساب مهندسی شناور با بانک فرمول‌های تخصصی کارگاهی</span>
                 </div>
               </div>
             </div>
@@ -2390,35 +2444,35 @@
             <!-- Target Market / B2B Value Strip -->
             <div class="market-audience-bar">
               <div class="audience-item">
-                <strong>کارفرمایان صنعتی و فولادی</strong>
-                <span>اشراف لحظه‌ای بر پیشرفت واقعی پروژه‌ها، عملکرد پیمانکاران و گلوگاه‌های اجرایی کارگاه</span>
+                <strong data-i18n="sa1_t">کارفرمایان صنعتی و فولادی</strong>
+                <span data-i18n="sa1_s">اشراف لحظه‌ای بر پیشرفت واقعی پروژه‌ها، عملکرد پیمانکاران و گلوگاه‌های اجرایی کارگاه</span>
               </div>
               <div class="audience-item">
-                <strong>شرکت‌های مهندسین مشاور</strong>
-                <span>استانداردسازی گزارشات روزانه ناظران مقیم، آرشیو متمرکز مستندات و کنترل کیفیت (QA/QC)</span>
+                <strong data-i18n="sa2_t">شرکت‌های مهندسین مشاور</strong>
+                <span data-i18n="sa2_s">استانداردسازی گزارشات روزانه ناظران مقیم، آرشیو متمرکز مستندات و کنترل کیفیت (QA/QC)</span>
               </div>
               <div class="audience-item">
-                <strong>پیمانکاران EPC و دفاتر فنی</strong>
-                <span>ثبت دقیق نفر-روز نیروی انسانی، ماشین‌آلات، صورت‌جلسات کارگاهی و پیگیری سریع رفع نواقص</span>
+                <strong data-i18n="sa3_t">پیمانکاران EPC و دفاتر فنی</strong>
+                <span data-i18n="sa3_s">ثبت دقیق نفر-روز نیروی انسانی، ماشین‌آلات، صورت‌جلسات کارگاهی و پیگیری سریع رفع نواقص</span>
               </div>
               <div class="audience-item">
-                <strong>مهندسین ناظر و بازرسان فنی</strong>
-                <span>ثبت سریع گزارش در سایت با موبایل، ضمیمه عکس، ثبت زون GPS و ابزار محاسبات مهندسی</span>
+                <strong data-i18n="sa4_t">مهندسین ناظر و بازرسان فنی</strong>
+                <span data-i18n="sa4_s">ثبت سریع گزارش در سایت با موبایل، ضمیمه عکس، ثبت زون GPS و ابزار محاسبات مهندسی</span>
               </div>
             </div>
 
             <!-- Interactive 8-Screenshot Gallery Header & Filter Bar -->
             <div class="yaad-gallery-header">
               <div>
-                <div class="yaad-gallery-title">گالری محیط سامانه نظارت کارگاهی (۸ تصویر واقعی از ماژول‌های اجرایی)</div>
-                <div class="yaad-gallery-subtitle">برای بزرگ‌نمایی و بررسی جزئیات مهندسی هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
+                <div class="yaad-gallery-title" data-i18n="sg_title">گالری محیط سامانه نظارت کارگاهی (۸ تصویر واقعی از ماژول‌های اجرایی)</div>
+                <div class="yaad-gallery-subtitle" data-i18n="sg_sub">برای بزرگ‌نمایی و بررسی جزئیات مهندسی هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
               </div>
 
               <div class="yaad-screen-tabs" role="tablist" aria-label="فیلتر تصاویر سامانه نظارت کارگاهی">
-                <button type="button" class="supervisor-screen-tab active" onclick="filterSupervisorScreens('all', this)">همه نماها (۸)</button>
-                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('reports', this)">پروژه‌ها و گزارش روزانه (۳)</button>
-                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('analytics', this)">داشبورد، NCR و گزارش ماهانه (۳)</button>
-                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('tools', this)">نقشه GPS و ابزار مهندسی (۲)</button>
+                <button type="button" class="supervisor-screen-tab active" onclick="filterSupervisorScreens('all', this)" data-i18n="st_all">همه نماها (۸)</button>
+                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('reports', this)" data-i18n="st_rep">پروژه‌ها و گزارش روزانه (۳)</button>
+                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('analytics', this)" data-i18n="st_ana">داشبورد، NCR و گزارش ماهانه (۳)</button>
+                <button type="button" class="supervisor-screen-tab" onclick="filterSupervisorScreens('tools', this)" data-i18n="st_tls">نقشه GPS و ابزار مهندسی (۲)</button>
               </div>
             </div>
 
@@ -2435,8 +2489,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۱. مدیریت پروژه، پیمان و زمان‌بندی</div>
-                <div class="screen-caption-desc">مشخصات ارکان پروژه (کارفرما، مشاور، پیمانکار)، اسناد پیمان و آپلود برنامه زمان‌بندی P6 / MSP / Excel</div>
+                <div class="screen-caption-title" data-i18n="ss1_t">۱. مدیریت پروژه، پیمان و زمان‌بندی</div>
+                <div class="screen-caption-desc" data-i18n="ss1_d">مشخصات ارکان پروژه (کارفرما، مشاور، پیمانکار)، اسناد پیمان و آپلود برنامه زمان‌بندی P6 / MSP / Excel</div>
               </div>
 
               <!-- Supervisor Screen 2: Daily Multi-Discipline Report Entry -->
@@ -2450,8 +2504,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۲. ثبت گزارش روزانه ۵ دیسیپلین</div>
-                <div class="screen-caption-desc">انتخاب دیسیپلین تخصصی (سیویل، مکانیک، پایپینگ، برق، جوش و رنگ)، شیفت کاری و موقعیت GPS</div>
+                <div class="screen-caption-title" data-i18n="ss2_t">۲. ثبت گزارش روزانه ۵ دیسیپلین</div>
+                <div class="screen-caption-desc" data-i18n="ss2_d">انتخاب دیسیپلین تخصصی (سیویل، مکانیک، پایپینگ، برق، جوش و رنگ)، شیفت کاری و موقعیت GPS</div>
               </div>
 
               <!-- Supervisor Screen 3: Reports Archive & Filtering -->
@@ -2465,8 +2519,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۳. آرشیو و جستجوی گزارشات کارگاه</div>
-                <div class="screen-caption-desc">فیلتر دیسیپلین‌ها، نمایش زون اجرایی، پیمانکار، تعداد نفرات، عکس‌ها و وضعیت عدم انطباق (NCR)</div>
+                <div class="screen-caption-title" data-i18n="ss3_t">۳. آرشیو و جستجوی گزارشات کارگاه</div>
+                <div class="screen-caption-desc" data-i18n="ss3_d">فیلتر دیسیپلین‌ها، نمایش زون اجرایی، پیمانکار، تعداد نفرات، عکس‌ها و وضعیت عدم انطباق (NCR)</div>
               </div>
 
               <!-- Supervisor Screen 4: Analytical Dashboard & KPIs -->
@@ -2480,8 +2534,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۴. داشبورد تحلیلی و شاخص‌های KPI</div>
-                <div class="screen-caption-desc">پایش بلادرنگ تعداد گزارشات روزانه، مستندات تصویری برچسب‌دار، نفر-روز نیروی انسانی و عدم انطباق‌ها</div>
+                <div class="screen-caption-title" data-i18n="ss4_t">۴. داشبورد تحلیلی و شاخص‌های KPI</div>
+                <div class="screen-caption-desc" data-i18n="ss4_d">پایش بلادرنگ تعداد گزارشات روزانه، مستندات تصویری برچسب‌دار، نفر-روز نیروی انسانی و عدم انطباق‌ها</div>
               </div>
 
               <!-- Supervisor Screen 5: Technical Defects & NCR Tracking -->
@@ -2495,8 +2549,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۵. پایش عیوب فنی و عدم انطباق (NCR)</div>
-                <div class="screen-caption-desc">نمودار درصد رفع نقص، تفکیک موارد تأییدشده، در دست اقدام و باز به همراه عملکرد هر دیسیپلین</div>
+                <div class="screen-caption-title" data-i18n="ss5_t">۵. پایش عیوب فنی و عدم انطباق (NCR)</div>
+                <div class="screen-caption-desc" data-i18n="ss5_d">نمودار درصد رفع نقص، تفکیک موارد تأییدشده، در دست اقدام و باز به همراه عملکرد هر دیسیپلین</div>
               </div>
 
               <!-- Supervisor Screen 6: Monthly Performance & S-Curve Export -->
@@ -2510,8 +2564,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۶. گزارش ماهانه و نمودار S-Curve</div>
-                <div class="screen-caption-desc">پایش پیشرفت تجمعی برنامه در برابر واقعی همراه با خروجی رسمی چاپ PDF، فایل Excel و خلاصه مدیریتی</div>
+                <div class="screen-caption-title" data-i18n="ss6_t">۶. گزارش ماهانه و نمودار S-Curve</div>
+                <div class="screen-caption-desc" data-i18n="ss6_d">پایش پیشرفت تجمعی برنامه در برابر واقعی همراه با خروجی رسمی چاپ PDF، فایل Excel و خلاصه مدیریتی</div>
               </div>
 
               <!-- Supervisor Screen 7: GPS Site Inspection Map -->
@@ -2525,8 +2579,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۷. نقشه GPS و زون‌های بازرسی کارگاه</div>
-                <div class="screen-caption-desc">ثبت و جانمایی مختصات جغرافیایی بازرسی‌های انجام‌شده در بخش‌های مختلف سایت صنعتی</div>
+                <div class="screen-caption-title" data-i18n="ss7_t">۷. نقشه GPS و زون‌های بازرسی کارگاه</div>
+                <div class="screen-caption-desc" data-i18n="ss7_d">ثبت و جانمایی مختصات جغرافیایی بازرسی‌های انجام‌شده در بخش‌های مختلف سایت صنعتی</div>
               </div>
 
               <!-- Supervisor Screen 8: Floating Engineering Calculator & Formulas -->
@@ -2540,8 +2594,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۸. ماشین‌حساب مهندسی و فرمول‌های کارگاهی</div>
-                <div class="screen-caption-desc">ابزار محاسبات مهندسی و بانک فرمول‌های کارگاهی با قابلیت تنظیم شفافیت شناور روی صفحات گزارش</div>
+                <div class="screen-caption-title" data-i18n="ss8_t">۸. ماشین‌حساب مهندسی و فرمول‌های کارگاهی</div>
+                <div class="screen-caption-desc" data-i18n="ss8_d">ابزار محاسبات مهندسی و بانک فرمول‌های کارگاهی با قابلیت تنظیم شفافیت شناور روی صفحات گزارش</div>
               </div>
             </div>
           </div>
@@ -2551,10 +2605,10 @@
         <div id="medical-crm-showcase" style="padding-top: 24px; margin-bottom: 56px;">
           <div class="section-header" style="margin-bottom: 32px;">
             <div>
-              <span class="section-kicker">راهکار تخصصی سلامت دیجیتال و مدیریت مطب · اجرا شده توسط گروه فناوری نارون</span>
-              <h2 class="section-title">اپلیکیشن CRM و مدیریت هوشمند پرونده بیماران (Dr Izady CRM)</h2>
+              <span class="section-kicker" data-i18n="med_kicker">راهکار تخصصی سلامت دیجیتال و مدیریت مطب · اجرا شده توسط گروه فناوری نارون</span>
+              <h2 class="section-title" data-i18n="med_title">اپلیکیشن CRM و مدیریت هوشمند پرونده بیماران (Dr Izady CRM)</h2>
             </div>
-            <p class="section-desc">
+            <p class="section-desc" data-i18n="med_desc">
               سامانه اختصاصی ثبت مشخصات، تشکیل پرونده و سوابق بیماری، اطلاع‌رسانی هوشمند گروهی و پشتیبان‌گیری دوگانه محلی و ابری با الگوریتم‌های امنیتی پیشرفته ویژه جامعه پزشکان و کلینیک‌های تخصصی.
             </p>
           </div>
@@ -2563,9 +2617,9 @@
             <div class="yaad-spotlight-top">
               <div>
                 <div class="supervisor-badge-row">
-                  <span class="medical-sector-tag">ویژه جامعه پزشکان و جراحان</span>
-                  <span class="medical-sector-tag">پشتیبان‌گیری رمزنگاری‌شده محلی و ابری</span>
-                  <span class="medical-sector-tag">اطلاع‌رسانی و نوبت‌دهی هوشمند</span>
+                  <span class="medical-sector-tag" data-i18n="med_tag1">ویژه جامعه پزشکان و جراحان</span>
+                  <span class="medical-sector-tag" data-i18n="med_tag2">پشتیبان‌گیری رمزنگاری‌شده محلی و ابری</span>
+                  <span class="medical-sector-tag" data-i18n="med_tag3">اطلاع‌رسانی و نوبت‌دهی هوشمند</span>
                 </div>
 
                 <div class="yaad-brand-lockup">
@@ -2578,37 +2632,37 @@
                     />
                   </div>
                   <div>
-                    <h3>سامانه مدیریت پرونده و اطلاع‌رسانی بیماران دکتر ایزدی</h3>
+                    <h3 data-i18n="med_h3">سامانه مدیریت پرونده و اطلاع‌رسانی بیماران دکتر ایزدی</h3>
                     <div class="yaad-sub" style="color: #7DD3FC;">Dr Izady Patient CRM, EHR &amp; Smart Medical Communication Suite</div>
                   </div>
                 </div>
 
-                <p class="yaad-desc-text">
+                <p class="yaad-desc-text" data-i18n-html="med_body">
                   <strong>اپلیکیشن CRM بیماران دکتر ایزدی</strong> یکی دیگر از محصولات اجرا شده توسط <strong>تیم فناوری نارون</strong> است که جهت ثبت دقیق مشخصات، تشکیل پرونده الکترونیک، نگهداری سوابق بیماری و مدیریت ارتباط مستمر با بیماران آقای دکتر علیرضا ایزدی مهندسی شده است. این سامانه با بهره‌گیری از <strong>الگوریتم‌های پیچیده و هوشمند رمزنگاری</strong>، امکان <strong>پشتیبان‌گیری دوگانه (محلی روی حافظه دستگاه و فضای ابری امن)</strong> را با حداکثر ضریب حفاظت از اسرار پزشکی فراهم می‌سازد و به پزشک اجازه می‌دهد برنامه حضور خود در بیمارستان‌ها (نظیر بیمارستان سینا اصفهان) یا مطب را در چند ثانیه به گروه‌های هدف بیماران اطلاع‌رسانی کند.
                 </p>
 
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <a href="#contact" class="btn btn-yaad" style="background-color: #38BDF8; color: #0F172A;" onclick="selectMedicalCrmTopic()">سفارش نسخه اختصاصی ویژه پزشکان ←</a>
-                  <a href="#medical-screens-container" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);">مشاهده تصاویر واقعی محیط اپلیکیشن</a>
+                  <a href="#contact" class="btn btn-yaad" style="background-color: #38BDF8; color: #0F172A;" onclick="selectMedicalCrmTopic()" data-i18n="med_cta1">سفارش نسخه اختصاصی ویژه پزشکان ←</a>
+                  <a href="#medical-screens-container" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.2);" data-i18n="med_cta2">مشاهده تصاویر واقعی محیط اپلیکیشن</a>
                 </div>
               </div>
 
               <div class="yaad-feature-grid">
                 <div class="yaad-feat-box">
-                  <strong style="color: #7DD3FC;">پرونده الکترونیک و سوابق بالینی</strong>
-                  <span>ثبت ساختاریافته مشخصات بیمار، سوابق بیماری، دسته‌بندی خودکار در گروه‌های درمانی و جستجوی آنی نام یا شماره تماس</span>
+                  <strong style="color: #7DD3FC;" data-i18n="mf1_t">پرونده الکترونیک و سوابق بالینی</strong>
+                  <span data-i18n="mf1_s">ثبت ساختاریافته مشخصات بیمار، سوابق بیماری، دسته‌بندی خودکار در گروه‌های درمانی و جستجوی آنی نام یا شماره تماس</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong style="color: #7DD3FC;">پشتیبان‌گیری امن محلی و ابری</strong>
-                  <span>ذخیره و فراخوانی (Restore) پایگاه داده بیماران با الگوریتم‌های امنیتی پیشرفته در حافظه داخلی و فضای ابری</span>
+                  <strong style="color: #7DD3FC;" data-i18n="mf2_t">پشتیبان‌گیری امن محلی و ابری</strong>
+                  <span data-i18n="mf2_s">ذخیره و فراخوانی (Restore) پایگاه داده بیماران با الگوریتم‌های امنیتی پیشرفته در حافظه داخلی و فضای ابری</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong style="color: #7DD3FC;">اطلاع‌رسانی و ارتباطات هوشمند</strong>
-                  <span>ارسال پیامک گروهی و فردی هوشمند جهت اعلام برنامه حضور پزشک در بیمارستان یا مطب و پیگیری روند درمان (Follow-up)</span>
+                  <strong style="color: #7DD3FC;" data-i18n="mf3_t">اطلاع‌رسانی و ارتباطات هوشمند</strong>
+                  <span data-i18n="mf3_s">ارسال پیامک گروهی و فردی هوشمند جهت اعلام برنامه حضور پزشک در بیمارستان یا مطب و پیگیری روند درمان (Follow-up)</span>
                 </div>
                 <div class="yaad-feat-box">
-                  <strong style="color: #7DD3FC;">ارگونومی بصری دوحالته (Light / Dark)</strong>
-                  <span>رابط کاربری سریع و استاندارد با پوسته روشن و تاریک جهت جلوگیری از خستگی چشم پزشک در شیفت‌های بیمارستانی</span>
+                  <strong style="color: #7DD3FC;" data-i18n="mf4_t">ارگونومی بصری دوحالته (Light / Dark)</strong>
+                  <span data-i18n="mf4_s">رابط کاربری سریع و استاندارد با پوسته روشن و تاریک جهت جلوگیری از خستگی چشم پزشک در شیفت‌های بیمارستانی</span>
                 </div>
               </div>
             </div>
@@ -2616,35 +2670,35 @@
             <!-- Target Market / Medical Community Value Strip -->
             <div class="market-audience-bar">
               <div class="medical-audience-item">
-                <strong>پزشکان متخصص و جراحان</strong>
-                <span>دسترسی همراه و سریع به پرونده و سوابق بیماری مراجعین در مطب، کلینیک و بیمارستان‌های مختلف</span>
+                <strong data-i18n="ma1_t">پزشکان متخصص و جراحان</strong>
+                <span data-i18n="ma1_s">دسترسی همراه و سریع به پرونده و سوابق بیماری مراجعین در مطب، کلینیک و بیمارستان‌های مختلف</span>
               </div>
               <div class="medical-audience-item">
-                <strong>هماهنگی حضور در بیمارستان و مطب</strong>
-                <span>اطلاع‌رسانی آنی روز و ساعت حضور پزشک به گروه‌های بیماران با قالب‌های آماده و کاهش نوبت‌های سوخته (No-Show)</span>
+                <strong data-i18n="ma2_t">هماهنگی حضور در بیمارستان و مطب</strong>
+                <span data-i18n="ma2_s">اطلاع‌رسانی آنی روز و ساعت حضور پزشک به گروه‌های بیماران با قالب‌های آماده و کاهش نوبت‌های سوخته (No-Show)</span>
               </div>
               <div class="medical-audience-item">
-                <strong>حفظ محرمانگی و امنیت داده‌های سلامت</strong>
-                <span>حفاظت از اطلاعات حساس بیماران با رمزنگاری هوشمند و مالکیت ۱۰۰٪ پزشک بر فایل‌های پشتیبان محلی و ابری</span>
+                <strong data-i18n="ma3_t">حفظ محرمانگی و امنیت داده‌های سلامت</strong>
+                <span data-i18n="ma3_s">حفاظت از اطلاعات حساس بیماران با رمزنگاری هوشمند و مالکیت ۱۰۰٪ پزشک بر فایل‌های پشتیبان محلی و ابری</span>
               </div>
               <div class="medical-audience-item">
-                <strong>پیگیری مستمر بیماران مزمن و پس از عمل</strong>
-                <span>ارتباط هدفمند با بیماران بر اساس گروه درمانی جهت یادآوری چکاپ‌های دوره‌ای و افزایش رضایت مراجعین</span>
+                <strong data-i18n="ma4_t">پیگیری مستمر بیماران مزمن و پس از عمل</strong>
+                <span data-i18n="ma4_s">ارتباط هدفمند با بیماران بر اساس گروه درمانی جهت یادآوری چکاپ‌های دوره‌ای و افزایش رضایت مراجعین</span>
               </div>
             </div>
 
             <!-- Interactive 5-Asset Gallery Header & Filter Bar -->
             <div class="yaad-gallery-header">
               <div>
-                <div class="yaad-gallery-title">گالری محیط اپلیکیشن CRM بیماران دکتر ایزدی (۵ تصویر واقعی از سامانه)</div>
-                <div class="yaad-gallery-subtitle">برای بزرگ‌نمایی و مشاهده جزئیات هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
+                <div class="yaad-gallery-title" data-i18n="mg_title">گالری محیط اپلیکیشن CRM بیماران دکتر ایزدی (۵ تصویر واقعی از سامانه)</div>
+                <div class="yaad-gallery-subtitle" data-i18n="mg_sub">برای بزرگ‌نمایی و مشاهده جزئیات هر صفحه، روی تصویر مورد نظر کلیک کنید:</div>
               </div>
 
               <div class="yaad-screen-tabs" role="tablist" aria-label="فیلتر تصاویر اپلیکیشن CRM بیماران دکتر ایزدی">
-                <button type="button" class="medical-screen-tab active" onclick="filterMedicalScreens('all', this)">همه نماها (۵)</button>
-                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('crm', this)">ثبت پرونده و اطلاع‌رسانی (۲)</button>
-                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('backup', this)">لیست بیماران و پشتیبان‌گیری امن (۲)</button>
-                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('brand', this)">هویت بصری اختصاصی پزشک (۱)</button>
+                <button type="button" class="medical-screen-tab active" onclick="filterMedicalScreens('all', this)" data-i18n="mt_all">همه نماها (۵)</button>
+                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('crm', this)" data-i18n="mt_crm">ثبت پرونده و اطلاع‌رسانی (۲)</button>
+                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('backup', this)" data-i18n="mt_bkp">لیست بیماران و پشتیبان‌گیری امن (۲)</button>
+                <button type="button" class="medical-screen-tab" onclick="filterMedicalScreens('brand', this)" data-i18n="mt_brd">هویت بصری اختصاصی پزشک (۱)</button>
               </div>
             </div>
 
@@ -2661,8 +2715,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۱. ثبت پرونده و اطلاع‌رسانی (پوسته روشن)</div>
-                <div class="screen-caption-desc">ثبت سریع مشخصات بیمار و ارسال پیامک گروهی هوشمند هماهنگی حضور در بیمارستان سینا اصفهان</div>
+                <div class="screen-caption-title" data-i18n="ms1_t">۱. ثبت پرونده و اطلاع‌رسانی (پوسته روشن)</div>
+                <div class="screen-caption-desc" data-i18n="ms1_d">ثبت سریع مشخصات بیمار و ارسال پیامک گروهی هوشمند هماهنگی حضور در بیمارستان سینا اصفهان</div>
               </div>
 
               <!-- Medical Screen 2: Dark Mode Ergonomic Interface -->
@@ -2676,8 +2730,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۲. رابط کاربری شیفت شب (پوسته تاریک)</div>
-                <div class="screen-caption-desc">طراحی ارگونومیک دوحالته (Dark Mode) برای کاربری راحت پزشک در شیفت‌های بیمارستانی و کلینیک</div>
+                <div class="screen-caption-title" data-i18n="ms2_t">۲. رابط کاربری شیفت شب (پوسته تاریک)</div>
+                <div class="screen-caption-desc" data-i18n="ms2_d">طراحی ارگونومیک دوحالته (Dark Mode) برای کاربری راحت پزشک در شیفت‌های بیمارستانی و کلینیک</div>
               </div>
 
               <!-- Medical Screen 3: Patient Directory, Grouping & Search -->
@@ -2691,8 +2745,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۳. پرونده بیماران و گروه‌بندی هوشمند</div>
-                <div class="screen-caption-desc">جستجوی آنی نام یا شماره موبایل، دسته‌بندی خودکار در گروه‌ها و ارسال مستقیم پیام به هر بیمار</div>
+                <div class="screen-caption-title" data-i18n="ms3_t">۳. پرونده بیماران و گروه‌بندی هوشمند</div>
+                <div class="screen-caption-desc" data-i18n="ms3_d">جستجوی آنی نام یا شماره موبایل، دسته‌بندی خودکار در گروه‌ها و ارسال مستقیم پیام به هر بیمار</div>
               </div>
 
               <!-- Medical Screen 4: Encrypted Local & Cloud Backup / Restore -->
@@ -2706,8 +2760,8 @@
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <div class="screen-caption-title">۴. پشتیبان‌گیری و فراخوانی امن اطلاعات</div>
-                <div class="screen-caption-desc">ذخیره‌سازی رمزنگاری‌شده محلی (پوشه Downloads) و ابری همراه با بازیابی آنی پرونده بیماران</div>
+                <div class="screen-caption-title" data-i18n="ms4_t">۴. پشتیبان‌گیری و فراخوانی امن اطلاعات</div>
+                <div class="screen-caption-desc" data-i18n="ms4_d">ذخیره‌سازی رمزنگاری‌شده محلی (پوشه Downloads) و ابری همراه با بازیابی آنی پرونده بیماران</div>
               </div>
 
               <!-- Medical Screen 5: Custom Physician Brand Identity & Avatar -->
@@ -2722,8 +2776,8 @@
                     style="height: auto; max-height: 100%; object-fit: contain; border-radius: 22px;"
                   />
                 </div>
-                <div class="screen-caption-title">۵. هویت بصری اختصاصی پزشک</div>
-                <div class="screen-caption-desc">طراحی آیکون و برندینگ اختصاصی متناسب با هویت حرفه‌ای پزشک و کلینیک درمانی</div>
+                <div class="screen-caption-title" data-i18n="ms5_t">۵. هویت بصری اختصاصی پزشک</div>
+                <div class="screen-caption-desc" data-i18n="ms5_d">طراحی آیکون و برندینگ اختصاصی متناسب با هویت حرفه‌ای پزشک و کلینیک درمانی</div>
               </div>
             </div>
           </div>
@@ -2733,104 +2787,104 @@
         <div id="projects" style="padding-top: 16px;">
           <div class="section-header" style="margin-bottom: 28px;">
             <div>
-              <span class="section-kicker">پورتفولیو مهندسی نارون</span>
-              <h3 class="section-title" style="font-size: 1.75rem;">سایر سامانه‌ها و محصولات در دست توسعه</h3>
+              <span class="section-kicker" data-i18n="prj_kicker">پورتفولیو مهندسی نارون</span>
+              <h3 class="section-title" style="font-size: 1.75rem;" data-i18n="prj_title">سایر سامانه‌ها و محصولات در دست توسعه</h3>
             </div>
             <div class="filter-tabs" style="margin-bottom: 0;" role="tablist" aria-label="فیلتر سایر پروژه‌ها">
-              <button type="button" class="filter-tab active" onclick="filterPortfolio('all', this)">همه پروژه‌ها</button>
-              <button type="button" class="filter-tab" onclick="filterPortfolio('iot', this)">اینترنت اشیاء (IoT)</button>
-              <button type="button" class="filter-tab" onclick="filterPortfolio('ai', this)">هوش مصنوعی</button>
-              <button type="button" class="filter-tab" onclick="filterPortfolio('software', this)">نرم‌افزار</button>
+              <button type="button" class="filter-tab active" onclick="filterPortfolio('all', this)" data-i18n="pt_all">همه پروژه‌ها</button>
+              <button type="button" class="filter-tab" onclick="filterPortfolio('iot', this)" data-i18n="pt_iot">اینترنت اشیاء (IoT)</button>
+              <button type="button" class="filter-tab" onclick="filterPortfolio('ai', this)" data-i18n="pt_ai">هوش مصنوعی</button>
+              <button type="button" class="filter-tab" onclick="filterPortfolio('software', this)" data-i18n="pt_sw">نرم‌افزار</button>
             </div>
           </div>
 
           <div class="portfolio-grid">
             <article class="portfolio-card" data-cat="iot">
               <div>
-                <div class="card-meta-line">سخت‌افزار و اتوماسیون · IoT</div>
-                <h3>کنترلر هوشمند پیامکی و اینترنتی</h3>
-                <div class="portfolio-slogan">فرمان‌پذیری پایدار تجهیزات از راه دور</div>
-                <p>
+                <div class="card-meta-line" data-i18n="p1_meta">سخت‌افزار و اتوماسیون · IoT</div>
+                <h3 data-i18n="p1_t">کنترلر هوشمند پیامکی و اینترنتی</h3>
+                <div class="portfolio-slogan" data-i18n="p1_sl">فرمان‌پذیری پایدار تجهیزات از راه دور</div>
+                <p data-i18n="p1_d">
                   سامانه سخت‌افزاری مبتنی بر میکروکنترلر و ماژول‌های ارتباطی GSM/SMS برای مدیریت پمپ‌های آب، شیرهای برقی، موتورخانه‌ها و سیستم‌های روشنایی صنعتی بدون وابستگی به اینترنت.
                 </p>
                 <div class="spec-table tabular">
                   <div class="spec-row">
-                    <span>بستر ارتباطی:</span>
-                    <strong>GSM / SMS / شبکه همراه</strong>
+                    <span data-i18n="p1_s1l">بستر ارتباطی:</span>
+                    <strong data-i18n="p1_s1v">GSM / SMS / شبکه همراه</strong>
                   </div>
                   <div class="spec-row">
-                    <span>کاربرد:</span>
-                    <strong>کشاورزی هوشمند و صنایع</strong>
+                    <span data-i18n="p1_s2l">کاربرد:</span>
+                    <strong data-i18n="p1_s2v">کشاورزی هوشمند و صنایع</strong>
                   </div>
                 </div>
               </div>
-              <a href="#contact" class="btn btn-outline">سفارش و مشاوره فنی</a>
+              <a href="#contact" class="btn btn-outline" data-i18n="p1_btn">سفارش و مشاوره فنی</a>
             </article>
 
             <article class="portfolio-card" data-cat="iot ai">
               <div>
-                <div class="card-meta-line">تله‌متری و پایش محیطی · IoT + AI</div>
-                <h3>پایشگر بلادرنگ سنسورهای صنعتی</h3>
-                <div class="portfolio-slogan">ثبت ۲۴/۷ دما، رطوبت و پارامترهای حیاتی</div>
-                <p>
+                <div class="card-meta-line" data-i18n="p2_meta">تله‌متری و پایش محیطی · IoT + AI</div>
+                <h3 data-i18n="p2_t">پایشگر بلادرنگ سنسورهای صنعتی</h3>
+                <div class="portfolio-slogan" data-i18n="p2_sl">ثبت ۲۴/۷ دما، رطوبت و پارامترهای حیاتی</div>
+                <p data-i18n="p2_d">
                   نودهای سنسور کم‌مصرف جهت پایش پیوسته انبارهای دارویی، گلخانه‌ها و خطوط تولید با قابلیت تشخیص ناهنجاری و ارسال هشدار آنی در صورت عبور از آستانه مجاز.
                 </p>
                 <div class="spec-table tabular">
                   <div class="spec-row">
-                    <span>سنسورها:</span>
-                    <strong>دما، رطوبت، فشار و سطح</strong>
+                    <span data-i18n="p2_s1l">سنسورها:</span>
+                    <strong data-i18n="p2_s1v">دما، رطوبت، فشار و سطح</strong>
                   </div>
                   <div class="spec-row">
-                    <span>امنیت داده:</span>
-                    <strong>پروتکل اختصاصی رمزنگاری‌شده</strong>
+                    <span data-i18n="p2_s2l">امنیت داده:</span>
+                    <strong data-i18n="p2_s2v">پروتکل اختصاصی رمزنگاری‌شده</strong>
                   </div>
                 </div>
               </div>
-              <a href="#contact" class="btn btn-outline">درخواست دموی فنی</a>
+              <a href="#contact" class="btn btn-outline" data-i18n="p2_btn">درخواست دموی فنی</a>
             </article>
 
             <article class="portfolio-card" data-cat="software ai iot">
               <div>
-                <div class="card-meta-line">پلتفرم یکپارچه · نرم‌افزار + IoT</div>
-                <h3>داشبورد مدیریت و تحلیل تله‌متری</h3>
-                <div class="portfolio-slogan">مانیتورینگ متمرکز سخت‌افزارها در وب و موبایل</div>
-                <p>
+                <div class="card-meta-line" data-i18n="p3_meta">پلتفرم یکپارچه · نرم‌افزار + IoT</div>
+                <h3 data-i18n="p3_t">داشبورد مدیریت و تحلیل تله‌متری</h3>
+                <div class="portfolio-slogan" data-i18n="p3_sl">مانیتورینگ متمرکز سخت‌افزارها در وب و موبایل</div>
+                <p data-i18n="p3_d">
                   رابط کاربری گرافیکی تحت وب و موبایل برای تجمیع داده‌های دریافتی از کنترلرها و سنسورهای میدانی، رسم نمودارهای تحلیلی و صدور فرامین کنترلی.
                 </p>
                 <div class="spec-table tabular">
                   <div class="spec-row">
-                    <span>پلتفرم:</span>
-                    <strong>وب‌اپلیکیشن واکنش‌گرا</strong>
+                    <span data-i18n="p3_s1l">پلتفرم:</span>
+                    <strong data-i18n="p3_s1v">وب‌اپلیکیشن واکنش‌گرا</strong>
                   </div>
                   <div class="spec-row">
-                    <span>گزارش‌گیری:</span>
-                    <strong>آمار لحظه‌ای و آرشیو محلی</strong>
+                    <span data-i18n="p3_s2l">گزارش‌گیری:</span>
+                    <strong data-i18n="p3_s2v">آمار لحظه‌ای و آرشیو محلی</strong>
                   </div>
                 </div>
               </div>
-              <a href="#contact" class="btn btn-outline">مشاوره پیاده‌سازی</a>
+              <a href="#contact" class="btn btn-outline" data-i18n="p3_btn">مشاوره پیاده‌سازی</a>
             </article>
 
             <article class="portfolio-card" data-cat="software">
               <div>
-                <div class="card-meta-line">نرم‌افزار کاربردی · Local-First</div>
-                <h3>اپلیکیشن مالی «برگ»</h3>
-                <div class="portfolio-slogan">حسابداری و بودجه‌بندی شخصی ۱۰۰٪ آفلاین</div>
-                <p>
+                <div class="card-meta-line" data-i18n="p4_meta">نرم‌افزار کاربردی · Local-First</div>
+                <h3 data-i18n="p4_t">اپلیکیشن مالی «برگ»</h3>
+                <div class="portfolio-slogan" data-i18n="p4_sl">حسابداری و بودجه‌بندی شخصی ۱۰۰٪ آفلاین</div>
+                <p data-i18n="p4_d">
                   مدیریت هزینه‌ها، درآمدها و بودجه‌بندی فردی بدون نیاز به اتصال به حساب‌های بانکی یا سرور واسط؛ تمامی گزارش‌های مالی صرفاً در حافظه دستگاه کاربر نگهداری می‌شوند.
                 </p>
                 <div class="spec-table tabular">
                   <div class="spec-row">
-                    <span>حریم خصوصی:</span>
-                    <strong>کاملاً آفلاین و بدون سرور</strong>
+                    <span data-i18n="p4_s1l">حریم خصوصی:</span>
+                    <strong data-i18n="p4_s1v">کاملاً آفلاین و بدون سرور</strong>
                   </div>
                   <div class="spec-row">
-                    <span>وضعیت:</span>
-                    <strong>در حال توسعه توسط تیم نارون</strong>
+                    <span data-i18n="p4_s2l">وضعیت:</span>
+                    <strong data-i18n="p4_s2v">در حال توسعه توسط تیم نارون</strong>
                   </div>
                 </div>
               </div>
-              <a href="#contact" class="btn btn-outline">اطلاع از زمان انتشار</a>
+              <a href="#contact" class="btn btn-outline" data-i18n="p4_btn">اطلاع از زمان انتشار</a>
             </article>
           </div>
         </div>
@@ -2847,35 +2901,35 @@
               alt="نماد درخت و پیکسل گروه فناوری نارون"
               referrerpolicy="no-referrer"
             />
-            <strong style="font-size: 1.08rem; color: var(--narvan-teal);">هویت بصری گروه فناوری نارون</strong>
-            <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+            <strong style="font-size: 1.08rem; color: var(--narvan-teal);" data-i18n="arch_brand_t">هویت بصری گروه فناوری نارون</strong>
+            <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;" data-i18n="arch_brand_s">
               ریشه در اصالت، شاخسار در فناوری دیجیتال
             </span>
           </div>
 
           <div>
-            <span style="font-size: 0.84rem; font-weight: 800; color: var(--narvan-amber); display: block; margin-bottom: 8px;">
+            <span style="font-size: 0.84rem; font-weight: 800; color: var(--narvan-amber); display: block; margin-bottom: 8px;" data-i18n="arch_kicker">
               معماری و استانداردهای مهندسی ما
             </span>
-            <h2 style="font-size: clamp(1.55rem, 2.4vw, 2.1rem); font-weight: 900; margin-bottom: 24px; line-height: 1.35;">
+            <h2 style="font-size: clamp(1.55rem, 2.4vw, 2.1rem); font-weight: 900; margin-bottom: 24px; line-height: 1.35;" data-i18n="arch_title">
               چرا کسب‌وکارها و کاربران به راهکارهای نارون اعتماد می‌کنند؟
             </h2>
             <div class="arch-steps">
               <div class="arch-step">
-                <h4>۰۱. مالکیت داده متناسب با محصول</h4>
-                <p>
+                <h4 data-i18n="a1_t">۰۱. مالکیت داده متناسب با محصول</h4>
+                <p data-i18n-html="a1_p">
                   در اپ‌های شخصی مانند «یاد» و «برگ»، سرویس ابری به‌طور کامل حذف شده و پشتیبان‌گیری خودکار فقط در ریشه حافظه دستگاه (پوشه <code>YAAD</code>) انجام می‌شود؛ در سامانه‌های سازمانی و پزشکی نیز داده‌ها رمزنگاری و منحصراً در مالکیت کارفرما یا پزشک هستند.
                 </p>
               </div>
               <div class="arch-step">
-                <h4>۰۲. بهینه‌سازی مصرف منابع</h4>
-                <p>
+                <h4 data-i18n="a2_t">۰۲. بهینه‌سازی مصرف منابع</h4>
+                <p data-i18n="a2_p">
                   از پایش تطبیقی و غیردائمی GPS در موبایل (۱۵ ثانیه تا ۵ دقیقه فقط هنگام وجود حصار فعال) تا کدنویسی سطح پایین میکروکنترلرها، کمترین میزان مصرف باتری و انرژی را هدف قرار می‌دهیم.
                 </p>
               </div>
               <div class="arch-step">
-                <h4>۰۳. طراحی شفاف و بدون اکو</h4>
-                <p>
+                <h4 data-i18n="a3_t">۰۳. طراحی شفاف و بدون اکو</h4>
+                <p data-i18n="a3_p">
                   فاقد هرگونه تبلیغات، دریافت کلید اختصاصی نقشه یا تداخل صوتی؛ اعلان‌های هوشمند با تفکیک صدای بدون اکو، ولوم استاندارد نوتیفیکیشن و سطل بازیافت امن برای حل مسأله واقعی مهندسی شده‌اند.
                 </p>
               </div>
@@ -2890,39 +2944,39 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info-card">
-            <span class="section-kicker">ارتباط مستقیم با تیم ما</span>
-            <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 12px;">
+            <span class="section-kicker" data-i18n="cnt_kicker">ارتباط مستقیم با تیم ما</span>
+            <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 12px;" data-i18n="cnt_title">
               پشتیبانی محصولات و سفارش پروژه‌های مهندسی
             </h2>
-            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+            <p style="font-size: 0.95rem; color: var(--text-secondary);" data-i18n="cnt_desc">
               برای دریافت راهنمایی درباره اپلیکیشن «یاد»، ارائه پیشنهادات، یا مشاوره جهت طراحی و پیاده‌سازی سامانه‌های نرم‌افزاری، هوش مصنوعی و اینترنت اشیاء (IoT) با ما در ارتباط باشید.
             </p>
 
             <ul class="contact-list">
               <li>
-                <span>ایمیل سازمانی گروه فناوری نارون</span>
+                <span data-i18n="cl_1">ایمیل سازمانی گروه فناوری نارون</span>
                 <a href="mailto:info@narvanteam.ir" dir="ltr">info@narvanteam.ir</a>
               </li>
               <li>
-                <span>ایمیل رسمی پشتیبانی اپلیکیشن‌ها</span>
+                <span data-i18n="cl_2">ایمیل رسمی پشتیبانی اپلیکیشن‌ها</span>
                 <a href="mailto:narvanapplications@gmail.com" dir="ltr">narvanapplications@gmail.com</a>
               </li>
               <li>
-                <span>وب‌سایت رسمی گروه فناوری نارون</span>
+                <span data-i18n="cl_3">وب‌سایت رسمی گروه فناوری نارون</span>
                 <a href="https://narvanteam.ir" dir="ltr">https://narvanteam.ir</a>
               </li>
               <li>
-                <span>سند شفافیت و حریم خصوصی کاربران</span>
-                <a href="privacy.html">مشاهده سیاست‌نامه حریم خصوصی (فارسی و English) ←</a>
+                <span data-i18n="cl_4">سند شفافیت و حریم خصوصی کاربران</span>
+                <a href="privacy.html" data-i18n="cl_4_link">مشاهده سیاست‌نامه حریم خصوصی (فارسی و English) ←</a>
               </li>
             </ul>
           </div>
 
           <div class="contact-form-card">
-            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: var(--text-primary);">
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: var(--text-primary);" data-i18n="cf_title">
               ارسال پیام یا درخواست مشاوره
             </h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;" data-i18n="cf_desc">
               فرم زیر را تکمیل کنید تا پیام شما مستقیماً و بدون نیاز به باز کردن برنامه ایمیل، برای واحد فنی گروه فناوری نارون ارسال شود:
             </p>
 
@@ -2930,34 +2984,34 @@
               <input type="text" id="contact-honeypot" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true" />
 
               <div class="form-group">
-                <label for="sender-name">نام و نام خانوادگی یا نام مجموعه</label>
-                <input type="text" id="sender-name" name="name" class="form-control" placeholder="مثلاً: علی محمدی" required />
+                <label for="sender-name" data-i18n="cf_lbl_name">نام و نام خانوادگی یا نام مجموعه</label>
+                <input type="text" id="sender-name" name="name" class="form-control" placeholder="مثلاً: علی محمدی" data-i18n-placeholder="cf_ph_name" required />
               </div>
 
               <div class="form-group">
-                <label for="sender-email">ایمیل یا شماره تماس جهت پاسخگویی</label>
-                <input type="text" id="sender-email" name="contact" class="form-control" placeholder="example@gmail.com یا ۰۹۱۲..." required />
+                <label for="sender-email" data-i18n="cf_lbl_contact">ایمیل یا شماره تماس جهت پاسخگویی</label>
+                <input type="text" id="sender-email" name="contact" class="form-control" placeholder="example@gmail.com یا ۰۹۱۲..." data-i18n-placeholder="cf_ph_contact" required />
               </div>
 
               <div class="form-group">
-                <label for="sender-topic">موضوع پیام</label>
+                <label for="sender-topic" data-i18n="cf_lbl_topic">موضوع پیام</label>
                 <select id="sender-topic" name="topic" class="form-control">
-                  <option value="سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)">سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)</option>
-                  <option value="دمو و سفارش سامانه نظارت کارگاهی (بازساز)">دمو و سفارش سامانه نظارت کارگاهی (بازساز)</option>
-                  <option value="پشتیبانی اپلیکیشن یاد (YAAD)">پشتیبانی اپلیکیشن یاد (YAAD)</option>
-                  <option value="سفارش توسعه نرم‌افزار / اپلیکیشن">سفارش توسعه نرم‌افزار و اپلیکیشن</option>
-                  <option value="مشاوره هوش مصنوعی (AI)">مشاوره و پیاده‌سازی هوش مصنوعی (AI)</option>
-                  <option value="پروژه‌های اینترنت اشیاء (IoT) و سخت‌افزار">پروژه‌های اینترنت اشیاء (IoT) و سخت‌افزار</option>
-                  <option value="سایر موارد">سایر موارد</option>
+                  <option value="سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)" data-topic="medical" data-i18n="opt_med">سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)</option>
+                  <option value="دمو و سفارش سامانه نظارت کارگاهی (بازساز)" data-topic="supervisor" data-i18n="opt_sup">دمو و سفارش سامانه نظارت کارگاهی (بازساز)</option>
+                  <option value="پشتیبانی اپلیکیشن یاد (YAAD)" data-topic="yaad" data-i18n="opt_yaad">پشتیبانی اپلیکیشن یاد (YAAD)</option>
+                  <option value="سفارش توسعه نرم‌افزار / اپلیکیشن" data-topic="software" data-i18n="opt_sw">سفارش توسعه نرم‌افزار و اپلیکیشن</option>
+                  <option value="مشاوره هوش مصنوعی (AI)" data-topic="ai" data-i18n="opt_ai">مشاوره و پیاده‌سازی هوش مصنوعی (AI)</option>
+                  <option value="پروژه‌های اینترنت اشیاء (IoT) و سخت‌افزار" data-topic="iot" data-i18n="opt_iot">پروژه‌های اینترنت اشیاء (IoT) و سخت‌افزار</option>
+                  <option value="سایر موارد" data-topic="other" data-i18n="opt_other">سایر موارد</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="sender-message">شرح پیام یا نیازمندی فنی</label>
-                <textarea id="sender-message" name="message" rows="4" class="form-control" placeholder="توضیحات خود را بنویسید..." required></textarea>
+                <label for="sender-message" data-i18n="cf_lbl_msg">شرح پیام یا نیازمندی فنی</label>
+                <textarea id="sender-message" name="message" rows="4" class="form-control" placeholder="توضیحات خود را بنویسید..." data-i18n-placeholder="cf_ph_msg" required></textarea>
               </div>
 
-              <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%;">
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%;" data-i18n="cf_submit">
                 ارسال مستقیم پیام به تیم نارون
               </button>
 
@@ -2978,9 +3032,9 @@
       <div id="lightbox-title" class="lightbox-title"></div>
       <div id="lightbox-desc" class="lightbox-desc"></div>
       <div class="lightbox-controls">
-        <button type="button" class="lightbox-btn" onclick="stepLightbox(-1)">→ تصویر قبلی</button>
-        <button type="button" class="lightbox-btn" onclick="closeLightbox()">✕ بستن</button>
-        <button type="button" class="lightbox-btn" onclick="stepLightbox(1)">تصویر بعدی ←</button>
+        <button type="button" id="lb-prev-btn" class="lightbox-btn" onclick="stepLightbox(-1)" data-i18n="lb_prev">→ تصویر قبلی</button>
+        <button type="button" id="lb-close-btn" class="lightbox-btn" onclick="closeLightbox()" data-i18n="lb_close">✕ بستن</button>
+        <button type="button" id="lb-next-btn" class="lightbox-btn" onclick="stepLightbox(1)" data-i18n="lb_next">تصویر بعدی ←</button>
       </div>
     </div>
   </div>
@@ -2995,24 +3049,24 @@
             alt="گروه فناوری نارون | Narvan Team"
             referrerpolicy="no-referrer"
           />
-          <p>
+          <p data-i18n="ftr_desc">
             گروه فناوری نارون (Narvan Team)؛ پیشگام در مهندسی نرم‌افزارهای محلی و امن، هوش مصنوعی کاربردی و سامانه‌های سخت‌افزاری اینترنت اشیاء (IoT).
           </p>
         </div>
 
         <nav class="footer-nav" aria-label="لینک‌های فوتر">
-          <a href="#services">حوزه‌های تخصصی</a>
-          <a href="#yaad-showcase">اپلیکیشن یاد (YAAD)</a>
-          <a href="#supervisor-showcase">سامانه نظارت کارگاهی</a>
-          <a href="#medical-crm-showcase">CRM پزشکان</a>
-          <a href="#projects">سایر پروژه‌ها</a>
-          <a href="privacy.html" style="color: var(--narvan-teal);">سیاست حریم خصوصی (Privacy Policy)</a>
+          <a href="#services" data-i18n="nav_services">حوزه‌های تخصصی</a>
+          <a href="#yaad-showcase" data-i18n="m_yaad">اپلیکیشن یاد (YAAD)</a>
+          <a href="#supervisor-showcase" data-i18n="m_supervisor">سامانه نظارت کارگاهی</a>
+          <a href="#medical-crm-showcase" data-i18n="nav_crm">CRM پزشکان</a>
+          <a href="#projects" data-i18n="nav_projects">سایر پروژه‌ها</a>
+          <a href="privacy.html" style="color: var(--narvan-teal);" data-i18n="ftr_privacy">سیاست حریم خصوصی (Privacy Policy)</a>
         </nav>
       </div>
 
       <div class="footer-bottom tabular">
-        <span>© ۱۴۰۵ (2026) گروه فناوری نارون (Narvan Team). تمامی حقوق محفوظ است.</span>
-        <span>ارتباط و پشتیبانی: <a href="mailto:info@narvanteam.ir" dir="ltr" style="color: var(--narvan-teal); font-weight: 700;">info@narvanteam.ir</a> · <a href="mailto:narvanapplications@gmail.com" dir="ltr" style="color: var(--narvan-teal); font-weight: 700;">narvanapplications@gmail.com</a></span>
+        <span data-i18n="ftr_copy">© ۱۴۰۵ (2026) گروه فناوری نارون (Narvan Team). تمامی حقوق محفوظ است.</span>
+        <span><span data-i18n="ftr_contact">ارتباط و پشتیبانی:</span> <a href="mailto:info@narvanteam.ir" dir="ltr" style="color: var(--narvan-teal); font-weight: 700;">info@narvanteam.ir</a> · <a href="mailto:narvanapplications@gmail.com" dir="ltr" style="color: var(--narvan-teal); font-weight: 700;">narvanapplications@gmail.com</a></span>
       </div>
     </div>
   </footer>
@@ -3023,73 +3077,97 @@
         src: 'public/assets/aistudio/Screenshot_20261110_153420_YAAD_527c2556.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153420_YAAD_527c2556.jpg',
         title: '۱. تایم‌لاین هوشمند روزانه (اپلیکیشن یاد)',
-        desc: 'نمایش خط زمان «اکنون»، شمارش معکوس یادآور بعدی و تفکیک یادآورهای انجام‌شده'
+        desc: 'نمایش خط زمان «اکنون»، شمارش معکوس یادآور بعدی و تفکیک یادآورهای انجام‌شده',
+        titleEn: '1. Live Daily Timeline (YAAD App)',
+        descEn: 'Displays live "NOW" time line, next-reminder countdown, and completed reminder separation'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153439_YAAD_472ad093.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153439_YAAD_472ad093.jpg',
         title: '۲. ثبت سریع یادآور و ساعت غلتکی (اپلیکیشن یاد)',
-        desc: 'ورودی صوتی، انتخابگر ساعت غلتکی، میانبرهای زمانی (+۵ دقیقه، فردا ۹ صبح) و تاریخ شمسی'
+        desc: 'ورودی صوتی، انتخابگر ساعت غلتکی، میانبرهای زمانی (+۵ دقیقه، فردا ۹ صبح) و تاریخ شمسی',
+        titleEn: '2. Quick Reminder & Wheel Time Picker (YAAD App)',
+        descEn: 'Voice dictation, smooth wheel time picker, quick presets (+5 min, Tomorrow 9 AM), and Jalali/Gregorian dates'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_015405_YAAD_b2ac2bb3.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_015405_YAAD_b2ac2bb3.jpg',
         title: '۳. رادار قطبی زنده حصار مکانی (اپلیکیشن یاد)',
-        desc: 'نمایش زنده جهت و بردار خروج از محدوده مکانی همراه با فاصله لحظه‌ای و مسیریابی'
+        desc: 'نمایش زنده جهت و بردار خروج از محدوده مکانی همراه با فاصله لحظه‌ای و مسیریابی',
+        titleEn: '3. Live Polar Geofence Radar (YAAD App)',
+        descEn: 'Live compass bearing and directional distance vector to geofence boundaries with instant navigation'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153804_YAAD_ca3235fe.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153804_YAAD_ca3235fe.jpg',
         title: '۴. تنظیم شعاع حصار مکانی (اپلیکیشن یاد)',
-        desc: 'تعیین شعاع دقیق از ۱۰۰ متر تا ۲۵ کیلومتر و انتخاب شرط هشدار ورود، خروج یا هر دو'
+        desc: 'تعیین شعاع دقیق از ۱۰۰ متر تا ۲۵ کیلومتر و انتخاب شرط هشدار ورود، خروج یا هر دو',
+        titleEn: '4. Geofence Radius Settings (YAAD App)',
+        descEn: 'Precision radius tuning from 100m to 25km with Arrival, Departure, or Both trigger modes'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153821_YAAD_4f6892d9.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153821_YAAD_4f6892d9.jpg',
         title: '۵. ثبت ایده چندرسانه‌ای (اپلیکیشن یاد)',
-        desc: 'ثبت متن، تایپ صوتی، صدا، عکس، ویدیو و نقاشی دست‌خط + تنظیم مستقیم یادآور برای ایده'
+        desc: 'ثبت متن، تایپ صوتی، صدا، عکس، ویدیو و نقاشی دست‌خط + تنظیم مستقیم یادآور برای ایده',
+        titleEn: '5. Multimedia Idea Capture (YAAD App)',
+        descEn: 'Notes, voice dictation, audio, photo, video, handwritten sketch, plus bottom reminder wheel menu'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153838_YAAD_25f076a8.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153838_YAAD_25f076a8.jpg',
         title: '۶. سازماندهی ایده‌ها و افکار (اپلیکیشن یاد)',
-        desc: 'دسته‌بندی ایده‌ها (کاری، خانواده، شخصی) با نمایش زمان یادآور متصل به هر ایده'
+        desc: 'دسته‌بندی ایده‌ها (کاری، خانواده، شخصی) با نمایش زمان یادآور متصل به هر ایده',
+        titleEn: '6. Organized Idea Boards (YAAD App)',
+        descEn: 'Categorized ideas (Work, Family, Personal) displaying attached reminder timestamps'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153453_YAAD_2303c6ac.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153453_YAAD_2303c6ac.jpg',
         title: '۷. مناسبت‌ها و تاریخ‌های مهم (اپلیکیشن یاد)',
-        desc: 'فیلتر تب‌بندی تولد و سالگرد ازدواج همراه با شمارش معکوس روزهای مانده تا مناسبت'
+        desc: 'فیلتر تب‌بندی تولد و سالگرد ازدواج همراه با شمارش معکوس روزهای مانده تا مناسبت',
+        titleEn: '7. Occasions & Important Dates (YAAD App)',
+        descEn: 'Filtered tabs for birthdays and anniversaries with live days-remaining countdowns'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153634_YAAD_bcf1afb2.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153634_YAAD_bcf1afb2.jpg',
         title: '۸. ثبت تولد و محاسبه سن (اپلیکیشن یاد)',
-        desc: 'ثبت تاریخ تولد و سالگردها به شمسی با قابلیت محاسبه خودکار سن و تنظیم هشدار'
+        desc: 'ثبت تاریخ تولد و سالگردها به شمسی با قابلیت محاسبه خودکار سن و تنظیم هشدار',
+        titleEn: '8. Birthday & Age Calculation (YAAD App)',
+        descEn: 'Store birthdays and anniversaries with automatic age calculation and yearly alert scheduling'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153910_YAAD_e0b666d3.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153910_YAAD_e0b666d3.jpg',
         title: '۹. ثبت مکان GPS و عکس محل (اپلیکیشن یاد)',
-        desc: 'دریافت مختصات دقیق از ماهواره GPS و پیوست عکس زنده با دوربین یا از گالری'
+        desc: 'دریافت مختصات دقیق از ماهواره GPS و پیوست عکس زنده با دوربین یا از گالری',
+        titleEn: '9. GPS Pin & Location Photo (YAAD App)',
+        descEn: 'Capture exact GPS satellite coordinates and attach live camera or gallery photos'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261111_180631_YAAD_dcd7f5bf.jpg',
         fallback: 'assets/aistudio/Screenshot_20261111_180631_YAAD_dcd7f5bf.jpg',
         title: '۱۰. هشدار تمام‌صفحه حصار مکانی (اپلیکیشن یاد)',
-        desc: 'اعلان هوشمند ورود/خروج مکانی با کلیدهای عملیاتی توقف، قطع صدا، ویرایش و مسیریابی'
+        desc: 'اعلان هوشمند ورود/خروج مکانی با کلیدهای عملیاتی توقف، قطع صدا، ویرایش و مسیریابی',
+        titleEn: '10. Full-Screen Geofence Alert (YAAD App)',
+        descEn: 'Smart arrival/departure screen with Done, Mute, Edit, and direct navigation controls'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153427_YAAD_8a7c18b3.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153427_YAAD_8a7c18b3.jpg',
         title: '۱۱. منوی دسترسی سریع چهارگانه (اپلیکیشن یاد)',
-        desc: 'ثبت آنی یادآور، مناسبت، ایده و موقعیت مکانی تنها با یک لمس از کلید شناور'
+        desc: 'ثبت آنی یادآور، مناسبت، ایده و موقعیت مکانی تنها با یک لمس از کلید شناور',
+        titleEn: '11. Four-Way Quick Action Menu (YAAD App)',
+        descEn: 'Instant floating-button access to add Reminders, Occasions, Ideas, or GPS Locations'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261110_153354_YAAD_22291eb3.jpg',
         fallback: 'assets/aistudio/Screenshot_20261110_153354_YAAD_22291eb3.jpg',
         title: '۱۲. هویت بصری اپ یاد (v1.2.11)',
-        desc: 'صفحه آغازین رسمی «یاد؛ یادآور آنچه مهم است | YAAD; Reminding What Matters»'
+        desc: 'صفحه آغازین رسمی «یاد؛ یادآور آنچه مهم است | YAAD; Reminding What Matters»',
+        titleEn: '12. YAAD Visual Identity (v1.2.11)',
+        descEn: 'Official splash screen: "YAAD; Reminding What Matters"'
       }
     ];
 
@@ -3098,49 +3176,65 @@
         src: 'public/assets/aistudio/Screenshot_20261112_031448_Supervisor_e95bb45e.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031448_Supervisor_e95bb45e.jpg',
         title: '۱. مدیریت پروژه‌ها، قراردادها و زمان‌بندی (سامانه نظارت کارگاهی)',
-        desc: 'مشاهده ارکان پیمان (کارفرما، مشاور، پیمانکار)، اسناد پیمان، آپلود فایل‌های زمان‌بندی P6 / MSP / Excel و نظرات ناظران'
+        desc: 'مشاهده ارکان پیمان (کارفرما، مشاور، پیمانکار)، اسناد پیمان، آپلود فایل‌های زمان‌بندی P6 / MSP / Excel و نظرات ناظران',
+        titleEn: '1. Projects, Contracts & Schedules (Site Supervision Suite)',
+        descEn: 'View project stakeholders (Client, Consultant, Contractor), contract docs, P6 / MSP / Excel schedules, and inspector notes'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031334_Supervisor_f4de7b68.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031334_Supervisor_f4de7b68.jpg',
         title: '۲. ثبت گزارش روزانه ۵ دیسیپلین تخصصی (سامانه نظارت کارگاهی)',
-        desc: 'انتخاب دیسیپلین (سیویل و سازه، مکانیک نصب تجهیزات، مکانیک سیالات، برق و ابزار دقیق، جوش و رنگ)، تاریخ شمسی، شیفت و زون GPS'
+        desc: 'انتخاب دیسیپلین (سیویل و سازه، مکانیک نصب تجهیزات، مکانیک سیالات، برق و ابزار دقیق، جوش و رنگ)، تاریخ شمسی، شیفت و زون GPS',
+        titleEn: '2. 5-Discipline Daily Site Reporting (Site Supervision Suite)',
+        descEn: 'Select engineering discipline (Civil, Mechanical Erection, Piping, E&I, Welding & Painting), shift, date, and GPS zone'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031343_Supervisor_e28502c1.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031343_Supervisor_e28502c1.jpg',
         title: '۳. آرشیو و جستجوی پیشرفته گزارشات کارگاه (سامانه نظارت کارگاهی)',
-        desc: 'فیلتر بر اساس دیسیپلین، جستجوی شماره گزارش و زون، نمایش پیمانکار، تعداد نفرات، مستندات تصویری و وضعیت عدم انطباق'
+        desc: 'فیلتر بر اساس دیسیپلین، جستجوی شماره گزارش و زون، نمایش پیمانکار، تعداد نفرات، مستندات تصویری و وضعیت عدم انطباق',
+        titleEn: '3. Site Report Search & Archive (Site Supervision Suite)',
+        descEn: 'Filter by discipline, report number, zone, contractor, headcount, photo logs, and NCR status'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031408_Supervisor_daece7f7.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031408_Supervisor_daece7f7.jpg',
         title: '۴. داشبورد تحلیلی و شاخص‌های کلیدی کارگاه (سامانه نظارت کارگاهی)',
-        desc: 'پایش لحظه‌ای گزارشات ثبت‌شده، عکس‌های مستند برچسب‌دار، مجموع نفر-روز نیروی انسانی و خلاصه وضعیت عدم انطباق‌ها'
+        desc: 'پایش لحظه‌ای گزارشات ثبت‌شده، عکس‌های مستند برچسب‌دار، مجموع نفر-روز نیروی انسانی و خلاصه وضعیت عدم انطباق‌ها',
+        titleEn: '4. Real-Time Site Analytics & KPIs (Site Supervision Suite)',
+        descEn: 'Live monitoring of filed logs, geo-tagged photo evidence, total manpower-days, and open NCR summary'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031415_Supervisor_f2a5bdf7.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031415_Supervisor_f2a5bdf7.jpg',
         title: '۵. پایش وضعیت عیوب فنی و عدم انطباق NCR (سامانه نظارت کارگاهی)',
-        desc: 'نمودار درصد رفع نقص کارگاه، تفکیک موارد رفع‌شده، در حال بررسی و باز به همراه عملکرد هر دیسیپلین مهندسی'
+        desc: 'نمودار درصد رفع نقص کارگاه، تفکیک موارد رفع‌شده، در حال بررسی و باز به همراه عملکرد هر دیسیپلین مهندسی',
+        titleEn: '5. Technical Defects & NCR Tracking (Site Supervision Suite)',
+        descEn: 'Defect closure rate charts separating resolved, under-review, and open NCR items across disciplines'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031401_Supervisor_03299ed0.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031401_Supervisor_03299ed0.jpg',
         title: '۶. گزارش عملکرد ماهانه و نمودار S-Curve (سامانه نظارت کارگاهی)',
-        desc: 'تحلیل پیشرفت تجمعی برنامه در برابر واقعی (S-Curve)، آمار نیروی انسانی و خروجی رسمی چاپ PDF و فایل Excel'
+        desc: 'تحلیل پیشرفت تجمعی برنامه در برابر واقعی (S-Curve)، آمار نیروی انسانی و خروجی رسمی چاپ PDF و فایل Excel',
+        titleEn: '6. Monthly Performance & S-Curve (Site Supervision Suite)',
+        descEn: 'Cumulative planned vs. actual physical progress (S-Curve), manpower stats, and official PDF / Excel exports'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031422_Supervisor_0a20f2fd.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031422_Supervisor_0a20f2fd.jpg',
         title: '۷. نقشه GPS و زون‌های بازرسی کارگاه صنعتی (سامانه نظارت کارگاهی)',
-        desc: 'نمایش و ثبت موقعیت‌های جغرافیایی ثبت‌شده با ماهواره GPS در بخش‌ها و زون‌های مختلف پروژه'
+        desc: 'نمایش و ثبت موقعیت‌های جغرافیایی ثبت‌شده با ماهواره GPS در بخش‌ها و زون‌های مختلف پروژه',
+        titleEn: '7. Industrial Site GPS Zones Map (Site Supervision Suite)',
+        descEn: 'Interactive GPS coordinate logging and inspection zone mapping across large industrial sites'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_031426_Supervisor_2f8c7472.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_031426_Supervisor_2f8c7472.jpg',
         title: '۸. ماشین‌حساب مهندسی و بانک فرمول‌های کارگاهی (سامانه نظارت کارگاهی)',
-        desc: 'ماشین‌حساب مهندسی پیشرفته همراه با تب فرمول‌های کارگاهی و قابلیت تنظیم شفافیت شناور (92%) حین گزارش‌نویسی'
+        desc: 'ماشین‌حساب مهندسی پیشرفته همراه با تب فرمول‌های کارگاهی و قابلیت تنظیم شفافیت شناور (92%) حین گزارش‌نویسی',
+        titleEn: '8. Engineering Calculator & Formula Bank (Site Supervision Suite)',
+        descEn: 'Built-in scientific calculator with field formula library and adjustable floating transparency (92%) while writing reports'
       }
     ];
 
@@ -3149,33 +3243,430 @@
         src: 'public/assets/aistudio/Screenshot_20261112_032256_Dr_Izady_CRM_010196e9.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_032256_Dr_Izady_CRM_010196e9.jpg',
         title: '۱. ثبت پرونده بیمار و ارسال پیامک گروهی هوشمند (نمای روشن - Dr Izady CRM)',
-        desc: 'ثبت سریع مشخصات و شماره تماس بیمار به همراه ارسال پیامک گروهی اطلاع‌رسانی حضور پزشک در بیمارستان سینا اصفهان'
+        desc: 'ثبت سریع مشخصات و شماره تماس بیمار به همراه ارسال پیامک گروهی اطلاع‌رسانی حضور پزشک در بیمارستان سینا اصفهان',
+        titleEn: '1. Patient Intake & Smart Group SMS (Light Mode - Dr Izady CRM)',
+        descEn: 'Fast patient intake and contact entry alongside targeted group SMS notifications for hospital clinic schedules'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_032632_Dr_Izady_CRM_24cce78f.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_032632_Dr_Izady_CRM_24cce78f.jpg',
         title: '۲. رابط کاربری ارگونومیک ویژه شیفت بیمارستان (نمای تاریک - Dr Izady CRM)',
-        desc: 'پوسته تاریک استاندارد پزشکی جهت جلوگیری از خستگی چشم پزشک و منشی در شیفت‌های طولانی مطب و بیمارستان'
+        desc: 'پوسته تاریک استاندارد پزشکی جهت جلوگیری از خستگی چشم پزشک و منشی در شیفت‌های طولانی مطب و بیمارستان',
+        titleEn: '2. Ergonomic Hospital Shift UI (Dark Mode - Dr Izady CRM)',
+        descEn: 'Medical-grade dark theme engineered to reduce eye fatigue for physicians and clinic staff during long shifts'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_032606_Dr_Izady_CRM_18decdab.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_032606_Dr_Izady_CRM_18decdab.jpg',
         title: '۳. مدیریت لیست پرونده بیماران، گروه‌بندی و جستجوی آنی (Dr Izady CRM)',
-        desc: 'جستجوی لحظه‌ای بر اساس نام یا شماره موبایل، دسته‌بندی خودکار بیماران در گروه‌ها و ارسال مستقیم پیامک فردی'
+        desc: 'جستجوی لحظه‌ای بر اساس نام یا شماره موبایل، دسته‌بندی خودکار بیماران در گروه‌ها و ارسال مستقیم پیامک فردی',
+        titleEn: '3. Patient Directory, Grouping & Instant Search (Dr Izady CRM)',
+        descEn: 'Real-time filtering by patient name or mobile number with automatic clinical groups and direct SMS actions'
       },
       {
         src: 'public/assets/aistudio/Screenshot_20261112_032625_Dr_Izady_CRM_c2ebea04.jpg',
         fallback: 'assets/aistudio/Screenshot_20261112_032625_Dr_Izady_CRM_c2ebea04.jpg',
         title: '۴. پشتیبان‌گیری و فراخوانی امن محلی و ابری (Dr Izady CRM)',
-        desc: 'ذخیره رمزنگاری‌شده پایگاه داده و سوابق بیماران در حافظه دستگاه (پوشه Downloads) و فضای ابری با بازیابی تک‌کلیده'
+        desc: 'ذخیره رمزنگاری‌شده پایگاه داده و سوابق بیماران در حافظه دستگاه (پوشه Downloads) و فضای ابری با بازیابی تک‌کلیده',
+        titleEn: '4. Encrypted Local & Cloud Backup / Restore (Dr Izady CRM)',
+        descEn: 'Cryptographically secured patient database export and one-click restore across device Downloads and private cloud'
       },
       {
         src: 'public/assets/aistudio/IMG_20261108_151135_819_5bfe6c5e.jpg',
         fallback: 'assets/aistudio/IMG_20261108_151135_819_5bfe6c5e.jpg',
         title: '۵. هویت بصری و نشان اختصاصی اپلیکیشن دکتر علیرضا ایزدی (Dr Izady CRM)',
-        desc: 'طراحی اختصاصی آیکون و هویت بصری سامانه مدیریت پرونده و ارتباط هوشمند با بیماران'
+        desc: 'طراحی اختصاصی آیکون و هویت بصری سامانه مدیریت پرونده و ارتباط هوشمند با بیماران',
+        titleEn: '5. Custom Brand Icon & Identity (Dr Izady CRM)',
+        descEn: 'Bespoke emblem and brand identity crafted for Dr. Alireza Izady Patient CRM & Communication Suite'
       }
     ];
+
+    var I18N_EN = {
+      _title: 'Narvan Team | Software, AI & IoT Engineering — YAAD, Site Supervision & Medical CRM',
+      _metaDesc: 'Narvan Technology Group (Narvan Team): Local-First mobile apps (YAAD, Barg), Bazsaz Industrial Site Supervision Suite, Dr Izady Patient CRM, Applied AI, and Industrial IoT hardware.',
+      nav_services: 'Specialties',
+      nav_yaad: 'YAAD App',
+      nav_supervisor: 'Site Supervision',
+      nav_crm: 'Medical CRM',
+      nav_projects: 'Portfolio',
+      nav_privacy: 'Privacy Policy',
+      nav_contact: 'Contact Us',
+      cta_products: 'Explore Products',
+      m_yaad: 'YAAD App',
+      m_supervisor: 'Site Supervision Suite',
+      m_privacy: 'Privacy Policy (FA / EN)',
+      hero_kicker: 'Narvan Technology Group · Software, AI & IoT',
+      hero_h1: 'Smart Solutions; From <span class="highlight-teal">Software &amp; AI</span> to the <span class="highlight-green">Physical World</span>',
+      hero_lead: 'At <strong>Narvan Team</strong>, we engineer resilient software platforms, Local-First mobile apps, applied AI models, and embedded IoT hardware controllers with uncompromising focus on reliability, data privacy, and user experience.',
+      hero_cta_crm: 'Patient CRM (Medical)',
+      hero_meta_1: 'Web & Mobile Software Engineering',
+      hero_meta_2: 'On-Device & Edge AI Processing',
+      hero_meta_3: 'Embedded Systems & IoT Hardware',
+      hero_card_title: 'Connecting Roots with Digital Engineering',
+      hero_card_sub: 'Blending living green leaves with amber pixels of technology',
+      pillar_sw_t: 'Software',
+      pillar_sw_s: 'Web & Mobile',
+      pillar_ai_t: 'Applied AI',
+      pillar_ai_s: 'Edge & Data',
+      pillar_iot_t: 'IoT Hardware',
+      pillar_iot_s: 'Smart Control',
+      m1_v: '100% Local',
+      m1_l: 'Local storage &amp; automatic backup inside your device’s <code>YAAD</code> folder (YAAD App)',
+      m2_v: '5 Disciplines',
+      m2_l: 'Comprehensive Industrial Site Supervision (Civil, Mech, Piping, E&amp;I, Welding)',
+      m3_v: '4+ Apps',
+      m3_l: 'Production Android & Web apps (YAAD, Bazsaz, Dr Izady CRM, Barg)',
+      m4_v: 'Edge AI + IoT',
+      m4_l: 'On-device AI processing alongside smart GSM/SMS hardware controllers',
+      srv_kicker: 'Engineering Capabilities',
+      srv_title: 'Three Specialized Technology Pillars at Narvan Team',
+      srv_desc: 'Instead of relying on generic templates, we architect every software platform and hardware controller from the ground up for operational reliability and security.',
+      srv1_t: 'Software Engineering & Local-First Apps',
+      srv1_p: 'Design and development of mobile apps, interactive web portals, and enterprise management suites built on offline-resilient, zero-latency data architectures.',
+      srv1_s1: 'Android & Web apps with LocalStorage / IndexedDB & automated root-folder backups',
+      srv1_s2: 'Precision Jalali & Gregorian calendars with zero-lag notifications',
+      srv1_s3: 'Custom enterprise CRMs and operational dashboards',
+      srv2_t: 'Applied Artificial Intelligence & Edge AI',
+      srv2_p: 'Bringing intelligent speech processing, smart scheduling, and decision support directly into apps and hardware without invasive cloud surveillance.',
+      srv2_s1: 'On-device voice command & dictation processing (Voice-to-Task)',
+      srv2_s2: 'Adaptive battery-saving Geofence radar algorithms (15s–5m)',
+      srv2_s3: 'Operational analytics and medical/industrial pattern analysis',
+      srv3_t: 'Embedded Hardware & Industrial IoT',
+      srv3_p: 'Designing reliable electronic boards and remote control systems for industrial, agricultural, and critical infrastructure environments.',
+      srv3_s1: 'Smart GSM/SMS telemetry and remote command controllers',
+      srv3_s2: 'Multi-channel power switches with continuous voltage & load monitoring',
+      srv3_s3: 'Custom PCB layout, microcontroller firmware, and protective enclosures',
+      yaad_kicker: 'Flagship Consumer Product',
+      yaad_title: 'YAAD App; Smart Reminder, Ideas & Geofence Radar',
+      yaad_desc: '100% private, offline-first personal assistant built with clean local architecture, zero cloud dependencies, and echo-free alarm separation.',
+      yaad_ver: 'Version 1.2.11 · Local-First Edition',
+      yaad_sub: 'YAAD; Reminding What Matters — 100% On-Device',
+      yaad_body: '<strong>YAAD</strong> brings together a <strong>Live Daily Timeline</strong>, <strong>Quick Voice Entry with Wheel Time Picker</strong>, <strong>Polar Geofence Radar</strong>, and a <strong>Multimedia Idea Notebook</strong>. In the latest release, <strong>cloud backups have been completely removed</strong>—all data stays on your device without registration and is automatically backed up and restored in the root <code>YAAD</code> folder after every change and on exit. Echo-free audio separation ensures that when the app is open, alarms ring strictly through the Android notification channel (Notification Volume) with zero echo.',
+      yaad_btn_privacy: 'Full YAAD Privacy Policy →',
+      yaad_btn_support: 'App Support & Inquiry',
+      yf1_t: 'Echo-Free Alerts & Auto-Snooze',
+      yf1_s: 'Rings via Notification Volume; Done / Snooze 15m / Edit buttons; auto-stops & snoozes +15m after 1 min',
+      yf2_t: 'Polar Radar & Adaptive GPS',
+      yf2_s: 'Non-continuous GPS (15s–5m) strictly when radar is ON & geofences exist + OpenStreetMap (no API key)',
+      yf3_t: 'Ideas with Expandable Reminder Wheel',
+      yf3_s: 'Capture text, voice, photo, video & sketches + bottom reminder menu and local performance stats',
+      yf4_t: 'Automatic Root YAAD Folder Backup',
+      yf4_s: 'Zero cloud dependency, seamless local restore, safe Recycle Bin & optional Google Calendar sync',
+      yp1_t: 'Cloud Backup Removed',
+      yp1_s: 'Automatic local backup &amp; restore strictly in your device’s root <code>YAAD</code> folder',
+      yp2_t: 'Non-Continuous GPS Control',
+      yp2_s: 'GPS is never always-on; activates only when radar is ON and active geofences exist',
+      yp3_t: 'Transparent Notification Flow',
+      yp3_s: 'Tapping the notification opens Timeline directly and syncs strictly with Notification Volume',
+      yp4_t: 'Local Stats & Recycle Bin',
+      yp4_s: 'On-device analytics, zero ads, no Google Maps key required, optional Google Calendar sync',
+      yg_title: 'Real Screenshots from YAAD Application (12 Screens)',
+      yg_sub: 'Tap any screenshot to view full-screen details',
+      yt_all: 'All Screens (12)',
+      yt_tl: 'Timeline & Quick Add',
+      yt_geo: 'Geofence & Polar Radar',
+      yt_ideas: 'Ideas & Media',
+      yt_occ: 'Occasions & Brand',
+      ys1_t: '1. Live Daily Timeline',
+      ys1_d: 'Real-time "NOW" line, next-reminder countdown & completed history',
+      ys2_t: '2. Quick Add & Wheel Picker',
+      ys2_d: 'Voice input, wheel time selector, quick presets & Jalali/Gregorian dates',
+      ys3_t: '3. Live Polar Geofence Radar',
+      ys3_d: 'Live bearing & vector to target boundary with distance & navigation',
+      ys4_t: '4. Geofence Radius Settings',
+      ys4_d: 'Custom radius from 100m to 25km with Enter / Exit / Both triggers',
+      ys5_t: '5. Multimedia Idea Capture',
+      ys5_d: 'Text, voice dictation, audio, photo, video, sketch + bottom reminder menu',
+      ys6_t: '6. Organized Idea Boards',
+      ys6_d: 'Color-coded categories (Work, Family, Personal) with linked alarm times',
+      ys7_t: '7. Occasions & Countdowns',
+      ys7_d: 'Birthday & anniversary tabs with live remaining-day counters',
+      ys8_t: '8. Birthday & Age Tracker',
+      ys8_d: 'Automatic age calculation and custom anniversary alert scheduling',
+      ys9_t: '9. GPS Pin & Location Photo',
+      ys9_d: 'High-accuracy GPS coordinates with live camera or gallery location photo',
+      ys10_t: '10. Full-Screen Geofence Alert',
+      ys10_d: 'Smart arrival/departure alert with Done, Mute, Edit & Navigation actions',
+      ys11_t: '11. Four-Way Floating Menu',
+      ys11_d: 'One-tap creation for Reminders, Occasions, Ideas, and GPS Locations',
+      ys12_t: '12. YAAD Visual Identity (v1.2.11)',
+      ys12_d: 'Official splash screen: YAAD; Reminding What Matters',
+      sup_kicker: 'Enterprise Industrial Suite',
+      sup_title: 'Bazsaz Site Supervision & Project Control System',
+      sup_desc: 'Eliminating paperwork across mega industrial construction sites with real-time QA/QC reporting across 5 engineering disciplines.',
+      sup_tag1: 'Enterprise Industrial',
+      sup_tag2: '5 Engineering Disciplines',
+      sup_tag3: 'P6 / MSP · S-Curve · NCR',
+      sup_h3: 'Bazsaz Industrial Site Supervision & Engineering Control Suite',
+      sup_body: 'The <strong>Narvan Site Supervision Suite (Bazsaz)</strong> removes manual paper bottlenecks on large industrial construction sites and delivers real-time transparency across <strong>Clients, Engineering Consultants, and Contractors</strong>—proven on mega-projects such as Mobarakeh Steel Hot Strip Mill expansions. Resident inspectors across 5 specialized disciplines log daily reports, tagged photos, GPS inspection zones, manpower totals, and Non-Conformance Reports (<code>NCR</code>) on site, generating official <strong>PDF</strong> and <strong>Excel</strong> outputs aligned with <code>P6 / MSP</code> schedules.',
+      sup_cta1: 'Request Enterprise Demo →',
+      sup_cta2: 'View 8 Real System Screens',
+      sf1_t: '5 Engineering Disciplines',
+      sf1_s: 'Civil & Structural, Mechanical Erection, Piping & Fluids, Electrical & Instrumentation, Welding & Painting',
+      sf2_t: 'Project Control, P6/MSP & S-Curve',
+      sf2_s: 'Planned vs. actual physical progress analytics, contract docs & official PDF/Excel exports',
+      sf3_t: 'Defect & NCR Lifecycle Tracking',
+      sf3_s: 'Full tracking of open, in-progress, resolved & verified defects with photo evidence',
+      sf4_t: 'GPS Inspection Zones & Calculator',
+      sf4_s: 'Geo-tagged field inspections plus floating engineering formula calculator during reporting',
+      sa1_t: 'Structured Role-Based Permissions',
+      sa1_s: 'Dedicated workflows for Client, Consultant Supervisor & Contractor',
+      sa2_t: 'Instant PDF & Excel Reporting',
+      sa2_s: 'Eliminates manual spreadsheet compilation at month-end',
+      sa3_t: 'Contract & Schedule Archive',
+      sa3_s: 'Central repository for agreements, P6/MSP files & supervisor comments',
+      sa4_t: 'Live Site Analytics',
+      sa4_s: 'Instant defect closure rate, manpower-days & multi-discipline KPIs',
+      sg_title: 'Real Screenshots from Site Supervision Suite (8 Screens)',
+      sg_sub: 'Tap any screen to enlarge and browse',
+      st_all: 'All Screens (8)',
+      st_rep: 'Daily Reports & Archive',
+      st_ana: 'Analytics, NCR & S-Curve',
+      st_tls: 'GPS Map & Calculator',
+      ss1_t: '1. Projects, Contracts & Schedules',
+      ss1_d: 'Contract stakeholders, document uploads (P6/MSP/Excel) & supervisor notes',
+      ss2_t: '2. 5-Discipline Daily Site Log',
+      ss2_d: 'Discipline picker, Jalali/Gregorian date, shift & GPS inspection zone',
+      ss3_t: '3. Advanced Report Search & Archive',
+      ss3_d: 'Filter by discipline, report number, zone, contractor, headcount & NCR status',
+      ss4_t: '4. Real-Time Site KPI Dashboard',
+      ss4_d: 'Live summary of filed logs, tagged photos, total man-days & open NCRs',
+      ss5_t: '5. NCR & Defect Closure Analytics',
+      ss5_d: 'Visual breakdown of closed, under-review & open NCRs per discipline',
+      ss6_t: '6. Monthly S-Curve & Exports',
+      ss6_d: 'Cumulative planned vs. actual progress curves with PDF & Excel export',
+      ss7_t: '7. Industrial Site GPS Zones Map',
+      ss7_d: 'Interactive coordinate mapping of inspection checkpoints across site zones',
+      ss8_t: '8. Floating Engineering Calculator',
+      ss8_d: 'Built-in scientific calculator and site formula bank with opacity control',
+      med_kicker: 'Specialized Healthcare Solution',
+      med_title: 'Dr Izady Patient CRM & Encrypted Medical Records',
+      med_desc: 'Dedicated clinical CRM built for structured patient files, multi-hospital clinic scheduling, and smart patient SMS broadcasts.',
+      med_tag1: 'Medical Software',
+      med_tag2: 'Encrypted Dual Backup',
+      med_tag3: 'Smart Patient SMS',
+      med_h3: 'Dr Izady Patient Record Management & Communication Suite',
+      med_body: '<strong>Dr Izady Patient CRM</strong> is engineered by <strong>Narvan Team</strong> to streamline patient registration, electronic health history tracking, and continuous patient communication for Dr. Alireza Izady. Powered by <strong>robust cryptographic encryption</strong>, the system supports <strong>dual local and secure cloud backups</strong> for strict medical confidentiality while enabling the physician to notify targeted patient groups of clinic schedules (such as Sina Hospital Isfahan) in seconds.',
+      med_cta1: 'Order Custom Clinic Version →',
+      med_cta2: 'View Real App Screenshots',
+      mf1_t: 'Electronic Patient Files & History',
+      mf1_s: 'Structured patient intake, clinical notes, auto-grouping & instant name/phone search',
+      mf2_t: 'Encrypted Local & Cloud Backup',
+      mf2_s: 'Cryptographically protected database export/restore to device Downloads or private cloud',
+      mf3_t: 'Smart Group & Individual SMS',
+      mf3_s: 'One-tap schedule announcements for hospital & clinic shifts to segmented patient groups',
+      mf4_t: 'Day & Night Shift Ergonomic UI',
+      mf4_s: 'Medical light & dark modes optimized to prevent eye strain during long hospital shifts',
+      ma1_t: 'Medical Data Privacy & Encryption',
+      ma1_s: 'Encrypted backups accessible strictly under physician ownership',
+      ma2_t: 'Fast Clinic Intake Workflow',
+      ma2_s: 'Minimal-tap registration designed for busy reception desks',
+      ma3_t: 'Direct Patient Engagement',
+      ma3_s: 'Automated SMS templates for appointment and clinic location updates',
+      ma4_t: 'Customizable Per Specialty',
+      ma4_s: 'Tailorable forms, fields & branding for individual doctors and polyclinics',
+      mg_title: 'Real Screenshots from Dr Izady CRM (5 Screens)',
+      mg_sub: 'Tap any screen to inspect full details',
+      mt_all: 'All Screens (5)',
+      mt_crm: 'Patient Files & UI',
+      mt_bkp: 'Encrypted Backup',
+      mt_brd: 'Brand Identity',
+      ms1_t: '1. Patient Intake & Smart SMS (Light)',
+      ms1_d: 'Fast patient profile entry with group SMS notification for hospital schedule',
+      ms2_t: '2. Hospital Shift Dark Mode UI',
+      ms2_d: 'High-contrast dark theme designed to reduce eye fatigue during night shifts',
+      ms3_t: '3. Patient Directory & Instant Search',
+      ms3_d: 'Live filtering by patient name or mobile number with automatic group tags',
+      ms4_t: '4. Encrypted Local & Cloud Restore',
+      ms4_d: 'One-click cryptographic backup to device storage and secure cloud archive',
+      ms5_t: '5. Custom Brand Icon & Identity',
+      ms5_d: 'Bespoke logo and visual identity crafted for Dr. Alireza Izady Patient CRM',
+      prj_kicker: 'Narvan Engineering Portfolio',
+      prj_title: 'Additional Systems & Upcoming Products',
+      pt_all: 'All Projects',
+      pt_iot: 'IoT & Hardware',
+      pt_ai: 'Applied AI',
+      pt_sw: 'Software',
+      p1_meta: 'Hardware & Automation · IoT',
+      p1_t: 'Smart GSM/SMS & Network Controller',
+      p1_sl: 'Reliable Remote Command & Telemetry',
+      p1_d: 'Microcontroller-based industrial hardware with GSM/SMS modules for managing water pumps, solenoid valves, boiler rooms, and industrial lighting without requiring constant internet.',
+      p1_s1l: 'Connectivity:',
+      p1_s1v: 'GSM / SMS / Cellular',
+      p1_s2l: 'Application:',
+      p1_s2v: 'Smart Agriculture & Industry',
+      p1_btn: 'Order & Technical Inquiry',
+      p2_meta: 'Telemetry & Monitoring · IoT + AI',
+      p2_t: 'Real-Time Industrial Sensor Monitor',
+      p2_sl: '24/7 Logging of Temperature, Humidity & Critical Metrics',
+      p2_d: 'Low-power sensor nodes built for pharmaceutical cold chains, greenhouses, and production lines featuring anomaly detection and instant threshold alerting.',
+      p2_s1l: 'Sensors:',
+      p2_s1v: 'Temp, Humidity, Pressure, Level',
+      p2_s2l: 'Security:',
+      p2_s2v: 'Encrypted Telemetry Protocol',
+      p2_btn: 'Request Technical Demo',
+      p3_meta: 'Integrated Platform · Software + IoT',
+      p3_t: 'Telemetry Management & Analytics Dashboard',
+      p3_sl: 'Centralized Hardware Monitoring on Web & Mobile',
+      p3_d: 'Responsive graphical dashboard aggregating live data from field controllers and sensor nodes with analytical charts and remote command dispatch.',
+      p3_s1l: 'Platform:',
+      p3_s1v: 'Responsive Web Application',
+      p3_s2l: 'Reporting:',
+      p3_s2v: 'Live Telemetry & Local Archive',
+      p3_btn: 'Implementation Consultation',
+      p4_meta: 'Consumer Utility · Local-First',
+      p4_t: 'Barg Personal Finance & Ledger App',
+      p4_sl: '100% Offline Personal Accounting & Budgeting',
+      p4_d: 'Manage personal expenses, income, and monthly budgets with zero bank credential access or external servers—every financial record stays strictly on your device.',
+      p4_s1l: 'Privacy:',
+      p4_s1v: '100% Offline & Serverless',
+      p4_s2l: 'Status:',
+      p4_s2v: 'In Development by Narvan Team',
+      p4_btn: 'Notify Me on Release',
+      arch_brand_t: 'Narvan Technology Group Identity',
+      arch_brand_s: 'Reliability, Privacy & Simplicity',
+      arch_kicker: 'Engineering Architecture & Standards',
+      arch_title: 'Why Organizations and Users Trust Narvan Solutions',
+      a1_t: '01. Product-Tailored Data Ownership',
+      a1_p: 'In personal apps like YAAD and Barg, cloud storage is completely eliminated and automatic backup runs strictly inside your device’s root <code>YAAD</code> folder; in enterprise and medical systems, data stays encrypted strictly under client or physician ownership.',
+      a2_t: '02. Resource & Battery Optimization',
+      a2_p: 'From non-continuous adaptive mobile GPS polling (15s to 5m only when active geofences exist) to bare-metal microcontroller firmware, we engineer for minimal battery and energy footprint.',
+      a3_t: '03. Clean & Echo-Free Design',
+      a3_p: 'Zero ads, zero personal Google Maps API key prompts, and zero dual-audio echo—engineered with standard Notification Volume sync, clean out-of-app notifications, and a safe Recycle Bin.',
+      cnt_kicker: 'Contact & Consultation',
+      cnt_title: 'Connect Directly with Narvan Team',
+      cnt_desc: 'Send your project inquiry, enterprise demo request, or app support message directly from the website—no external email client required.',
+      cl_1: 'Corporate & Technical Inquiry:',
+      cl_2: 'App Support (YAAD & Apps):',
+      cl_3: 'GitHub Official Portal:',
+      cl_4: 'Privacy & Data Compliance:',
+      cl_4_link: 'View Official Bilingual Privacy Policy',
+      cf_title: 'Direct Message Form',
+      cf_desc: 'Your message is transmitted securely and directly to the Narvan Team technical desk.',
+      cf_lbl_name: 'Full Name / Organization',
+      cf_ph_name: 'e.g., Ali Rezaei / Technical Director',
+      cf_lbl_contact: 'Email or Phone Number',
+      cf_ph_contact: 'e.g., name@domain.com or +98...',
+      cf_lbl_topic: 'Inquiry Topic',
+      opt_med: 'Patient CRM App Demo / Custom Order (Clinics & Physicians)',
+      opt_sup: 'Bazsaz Industrial Site Supervision Suite Demo / Order',
+      opt_yaad: 'YAAD App Support & Feedback',
+      opt_sw: 'Custom Software / Mobile App Development',
+      opt_ai: 'Applied Artificial Intelligence (AI) Consultation',
+      opt_iot: 'IoT & Embedded Hardware Systems',
+      opt_other: 'Other Inquiries',
+      cf_lbl_msg: 'Message Details',
+      cf_ph_msg: 'Briefly describe your project requirements, question, or demo request...',
+      cf_submit: 'Send Message Directly to Narvan Team',
+      lb_prev: '← Previous',
+      lb_close: '✕ Close',
+      lb_next: 'Next →',
+      ftr_desc: 'Narvan Team (Narvan Technology Group); pioneering Local-First secure software, applied AI, and industrial IoT hardware engineering.',
+      ftr_privacy: 'Privacy Policy (FA / EN)',
+      ftr_copy: '© 2026 (1405) Narvan Team (Narvan Technology Group). All rights reserved.',
+      ftr_contact: 'Contact & Support:'
+    };
+
+    var _originalTitle = document.title;
+    var _metaDescEl = document.querySelector('meta[name="description"]');
+    var _originalMetaDesc = _metaDescEl ? _metaDescEl.getAttribute('content') : '';
+
+    function getSiteLanguage() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('lang');
+        if (q === 'en' || q === 'fa') return q;
+        var saved = localStorage.getItem('narvan_lang');
+        if (saved === 'en' || saved === 'fa') return saved;
+      } catch (e) {}
+      return 'fa';
+    }
+
+    function applySiteLanguage(lang) {
+      var isEn = lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'fa';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+      document.title = isEn ? I18N_EN._title : _originalTitle;
+      if (_metaDescEl) {
+        _metaDescEl.setAttribute('content', isEn ? I18N_EN._metaDesc : _originalMetaDesc);
+      }
+
+      var textNodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < textNodes.length; i++) {
+        var el = textNodes[i];
+        if (typeof el._faText === 'undefined') {
+          el._faText = el.textContent;
+        }
+        var key = el.getAttribute('data-i18n');
+        el.textContent = (isEn && I18N_EN[key]) ? I18N_EN[key] : el._faText;
+      }
+
+      var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+      for (var j = 0; j < htmlNodes.length; j++) {
+        var hel = htmlNodes[j];
+        if (typeof hel._faHtml === 'undefined') {
+          hel._faHtml = hel.innerHTML;
+        }
+        var hkey = hel.getAttribute('data-i18n-html');
+        hel.innerHTML = (isEn && I18N_EN[hkey]) ? I18N_EN[hkey] : hel._faHtml;
+      }
+
+      var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+      for (var k = 0; k < phNodes.length; k++) {
+        var pel = phNodes[k];
+        if (typeof pel._faPh === 'undefined') {
+          pel._faPh = pel.getAttribute('placeholder') || '';
+        }
+        var pkey = pel.getAttribute('data-i18n-placeholder');
+        pel.setAttribute('placeholder', (isEn && I18N_EN[pkey]) ? I18N_EN[pkey] : pel._faPh);
+      }
+
+      var optNodes = document.querySelectorAll('#sender-topic option[data-i18n]');
+      for (var m = 0; m < optNodes.length; m++) {
+        var oel = optNodes[m];
+        if (typeof oel._faVal === 'undefined') {
+          oel._faVal = oel.value;
+        }
+        var okey = oel.getAttribute('data-i18n');
+        oel.value = (isEn && I18N_EN[okey]) ? I18N_EN[okey] : oel._faVal;
+      }
+
+      var toggleBtn = document.getElementById('lang-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = isEn ? 'فا' : 'EN';
+        toggleBtn.setAttribute('aria-label', isEn ? 'تغییر زبان به فارسی' : 'Switch language to English');
+      }
+
+      var mobileToggle = document.getElementById('mobile-lang-switch');
+      if (mobileToggle) {
+        mobileToggle.textContent = isEn ? 'تغییر زبان به فارسی (FA)' : 'Switch to English (EN)';
+      }
+
+      var statusEl = document.getElementById('contact-status');
+      if (statusEl && statusEl.textContent) {
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+      }
+
+      var lbModal = document.getElementById('yaad-lightbox');
+      if (lbModal && lbModal.classList.contains('open')) {
+        renderLightboxSlide();
+      }
+    }
+
+    function setSiteLanguage(lang) {
+      var normalized = (lang === 'en') ? 'en' : 'fa';
+      try {
+        localStorage.setItem('narvan_lang', normalized);
+      } catch (e) {}
+      applySiteLanguage(normalized);
+    }
+
+    function toggleSiteLanguage() {
+      var current = document.documentElement.lang === 'en' ? 'en' : 'fa';
+      setSiteLanguage(current === 'en' ? 'fa' : 'en');
+    }
 
     var activeLightboxDeck = yaadScreensData;
     var currentLightboxIdx = 0;
@@ -3243,18 +3734,21 @@
       }
     }
 
-    function selectSupervisorTopic() {
+    function selectTopicByKey(topicKey) {
       var selectEl = document.getElementById('sender-topic');
-      if (selectEl) {
-        selectEl.value = 'دمو و سفارش سامانه نظارت کارگاهی (بازساز)';
+      if (!selectEl) return;
+      var opt = selectEl.querySelector('option[data-topic="' + topicKey + '"]');
+      if (opt) {
+        selectEl.value = opt.value;
       }
     }
 
+    function selectSupervisorTopic() {
+      selectTopicByKey('supervisor');
+    }
+
     function selectMedicalCrmTopic() {
-      var selectEl = document.getElementById('sender-topic');
-      if (selectEl) {
-        selectEl.value = 'سفارش / دمو اپلیکیشن CRM بیماران (ویژه پزشکان و کلینیک‌ها)';
-      }
+      selectTopicByKey('medical');
     }
 
     function openLightbox(deckOrIdx, maybeIdx) {
@@ -3291,6 +3785,9 @@
       var deck = activeLightboxDeck || yaadScreensData;
       var item = deck[currentLightboxIdx];
       if (!item) return;
+      var isEn = document.documentElement.lang === 'en';
+      var titleText = (isEn && item.titleEn) ? item.titleEn : item.title;
+      var descText = (isEn && item.descEn) ? item.descEn : item.desc;
       var imgEl = document.getElementById('lightbox-img');
       var titleEl = document.getElementById('lightbox-title');
       var descEl = document.getElementById('lightbox-desc');
@@ -3300,10 +3797,10 @@
           this.src = item.fallback;
         };
         imgEl.src = item.src;
-        imgEl.alt = item.title;
+        imgEl.alt = titleText;
       }
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
+      if (titleEl) titleEl.textContent = titleText;
+      if (descEl) descEl.textContent = descText;
     }
 
     function handleBackdropClick(e) {
@@ -3315,9 +3812,10 @@
     document.addEventListener('keydown', function(e) {
       var modal = document.getElementById('yaad-lightbox');
       if (!modal || !modal.classList.contains('open')) return;
+      var isLtr = document.documentElement.dir === 'ltr';
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(1);
-      if (e.key === 'ArrowRight') stepLightbox(-1);
+      if (e.key === 'ArrowLeft') stepLightbox(isLtr ? -1 : 1);
+      if (e.key === 'ArrowRight') stepLightbox(isLtr ? 1 : -1);
     });
 
     function filterPortfolio(category, btnEl) {
@@ -3346,6 +3844,7 @@
       var honeypotEl = document.getElementById('contact-honeypot');
       if (honeypotEl && honeypotEl.value) return;
 
+      var isEn = document.documentElement.lang === 'en';
       var formEl = document.getElementById('narvan-contact-form');
       var name = document.getElementById('sender-name').value.trim();
       var contact = document.getElementById('sender-email').value.trim();
@@ -3356,18 +3855,21 @@
 
       if (!name || !contact || !msg) return;
 
-      var originalBtnText = submitBtn ? submitBtn.textContent : 'ارسال مستقیم پیام به تیم نارون';
+      var originalBtnText = submitBtn ? submitBtn.textContent : (isEn ? I18N_EN.cf_submit : 'ارسال مستقیم پیام به تیم نارون');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'در حال ارسال پیام...';
+        submitBtn.textContent = isEn ? 'Sending message...' : 'در حال ارسال پیام...';
       }
       statusEl.className = 'form-status sending';
-      statusEl.textContent = 'در حال ارسال مستقیم پیام به واحد فنی گروه فناوری نارون...';
+      statusEl.textContent = isEn
+        ? 'Transmitting your message directly to the Narvan Team technical desk...'
+        : 'در حال ارسال مستقیم پیام به واحد فنی گروه فناوری نارون...';
 
       var payload = {
         name: name,
         contact: contact,
         topic: topic,
+        language: isEn ? 'en' : 'fa',
         message: msg,
         source: 'وب‌سایت رسمی گروه فناوری نارون (narvanteam.ir)',
         _subject: '[وب‌سایت نارون] ' + topic + ' - ' + name
@@ -3378,7 +3880,7 @@
       }
 
       try {
-        var response = await fetch('https://formspree.io/f/mwloaglk', {
+        var response = await fetch('https://formspree.io/f/mqpqjjlv', {
           method: 'POST',
           headers: {
             'Accept': 'application/json',
@@ -3389,7 +3891,9 @@
 
         if (response.ok) {
           statusEl.className = 'form-status success';
-          statusEl.textContent = 'پیام شما با موفقیت ارسال شد. کارشناسان گروه فناوری نارون در کوتاه‌ترین زمان با شما ارتباط خواهند گرفت.';
+          statusEl.textContent = isEn
+            ? 'Your message has been sent successfully. Narvan Team specialists will follow up with you shortly.'
+            : 'پیام شما با موفقیت ارسال شد. کارشناسان گروه فناوری نارون در کوتاه‌ترین زمان با شما ارتباط خواهند گرفت.';
           if (formEl) formEl.reset();
         } else {
           throw new Error('Formspree HTTP ' + response.status);
@@ -3397,17 +3901,21 @@
       } catch (err) {
         var fallbackSubject = encodeURIComponent(topic + ' - ' + name);
         var fallbackBody = encodeURIComponent(
-          'نام: ' + name + '\n' +
-          'راه ارتباطی: ' + contact + '\n' +
-          'موضوع: ' + topic + '\n\n' +
-          'پیام:\n' + msg
+          (isEn ? 'Name: ' : 'نام: ') + name + '\n' +
+          (isEn ? 'Contact: ' : 'راه ارتباطی: ') + contact + '\n' +
+          (isEn ? 'Topic: ' : 'موضوع: ') + topic + '\n\n' +
+          (isEn ? 'Message:\n' : 'پیام:\n') + msg
         );
         statusEl.className = 'form-status error';
-        statusEl.innerHTML = 'در ارسال آنلاین خطایی رخ داد. لطفاً اتصال اینترنت خود را بررسی کنید یا از طریق ایمیل <a href="mailto:info@narvanteam.ir?subject=' + fallbackSubject + '&body=' + fallbackBody + '" dir="ltr" style="text-decoration:underline;">info@narvanteam.ir</a> پیام خود را ارسال نمایید.';
+        if (isEn) {
+          statusEl.innerHTML = 'An error occurred while sending online. Please check your connection or email us directly at <a href="mailto:info@narvanteam.ir?subject=' + fallbackSubject + '&body=' + fallbackBody + '" dir="ltr" style="text-decoration:underline;">info@narvanteam.ir</a>.';
+        } else {
+          statusEl.innerHTML = 'در ارسال آنلاین خطایی رخ داد. لطفاً اتصال اینترنت خود را بررسی کنید یا از طریق ایمیل <a href="mailto:info@narvanteam.ir?subject=' + fallbackSubject + '&body=' + fallbackBody + '" dir="ltr" style="text-decoration:underline;">info@narvanteam.ir</a> پیام خود را ارسال نمایید.';
+        }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
+          submitBtn.textContent = (document.documentElement.lang === 'en') ? I18N_EN.cf_submit : (submitBtn._faText || originalBtnText);
         }
       }
     }
@@ -3425,6 +3933,8 @@
       var btn = document.querySelector('.mobile-menu-btn');
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
+
+    applySiteLanguage(getSiteLanguage());
   </script>
 </body>
 </html>
